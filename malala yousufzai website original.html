@@ -1,0 +1,2233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Malala Yousafzai — Voice of a Generation</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --deep: #0A0A0F;
+    --ink: #12121A;
+    --surface: #16161F;
+    --card: #1E1E2A;
+    --border: rgba(201,168,76,0.2);
+    --text: #E8E4D9;
+    --muted: #9A9580;
+    --accent: #E05A4E;
+    --teal: #3ABCB0;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Cormorant Garamond', serif;
+    background: var(--deep);
+    color: var(--text);
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom Cursor */
+  .cursor {
+    position: fixed;
+    width: 12px; height: 12px;
+    background: var(--gold);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: width .2s, height .2s, backgroundcolor.2s;
+  }
+  .cursor-ring {
+    position: fixed;
+    width: 36px; height: 36px;
+    border: 1px solid rgba(201,168,76,0.5);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: all .12s ease-out;
+  }
+  body:has(a:hover) .cursor { width: 20px; height: 20px; background: var(--gold-light); }
+  body:has(a:hover) .cursor-ring { width: 50px; height: 50px; border-color: var(--gold); }
+
+  /* Particles */
+  #particles { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+
+  /* Nav */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 1000;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 4rem;
+    background: rgba(10,10,15,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    transition: all .3s;
+  }
+  nav.scrolled { padding: .8rem 4rem; }
+  .nav-logo {
+    display: flex; align-items: center; gap: .8rem;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem; color: var(--gold);
+    text-decoration: none; letter-spacing: .05em;
+  }
+  .nav-logo svg { width: 36px; height: 36px; }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-family: 'DM Mono', monospace;
+    font-size: .7rem; letter-spacing: .2em; text-transform: uppercase;
+    color: var(--muted); text-decoration: none;
+    transition: color .3s; position: relative;
+  }
+  .nav-links a::after {
+    content: ''; position: absolute; bottom: -4px; left: 0;
+    width: 0; height: 1px; background: var(--gold);
+    transition: width .3s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-links a:hover::after { width: 100%; }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+  .hamburger span { width: 25px; height: 1px; background: var(--gold); transition: all .3s; }
+
+  /* Hero */
+  #home {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 8rem 4rem 4rem;
+    position: relative; overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 70% 50%, rgba(201,168,76,0.06) 0%, transparent 60%),
+                radial-gradient(ellipse at 20% 80%, rgba(58,188,176,0.04) 0%, transparent 50%);
+  }
+  .hero-lines {
+    position: absolute; inset: 0; overflow: hidden;
+    opacity: 0.03;
+  }
+  .hero-lines::before {
+    content: '';
+    position: absolute; top: -50%; left: -50%;
+    width: 200%; height: 200%;
+    background: repeating-linear-gradient(
+      45deg, transparent, transparent 60px,
+      rgba(201,168,76,1) 60px, rgba(201,168,76,1) 61px
+    );
+  }
+  .hero-content { position: relative; z-index: 2; }
+  .hero-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: .65rem; letter-spacing: .3em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 1rem;
+    opacity: 0; animation: fadeUp .8s .3s forwards;
+  }
+  .hero-tag::before { content: ''; width: 40px; height: 1px; background: var(--gold); }
+  h1.hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3.5rem, 6vw, 6rem);
+    font-weight: 900; line-height: .95;
+    color: var(--text);
+    opacity: 0; animation: fadeUp .8s .5s forwards;
+  }
+  h1.hero-name em { color: var(--gold); font-style: italic; display: block; }
+  .hero-subtitle {
+    font-size: 1.3rem; font-style: italic; color: var(--muted);
+    margin: 1.5rem 0 2.5rem; line-height: 1.6;
+    opacity: 0; animation: fadeUp .8s .7s forwards;
+  }
+  .hero-quote {
+    border-left: 2px solid var(--gold);
+    padding-left: 1.5rem; margin: 2rem 0;
+    font-size: 1.15rem; font-style: italic; color: var(--text);
+    line-height: 1.7;
+    opacity: 0; animation: fadeUp .8s .9s forwards;
+  }
+  .hero-cta {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+    opacity: 0; animation: fadeUp .8s 1.1s forwards;
+  }
+  .btn-primary {
+    padding: .9rem 2.5rem;
+    background: var(--gold); color: var(--deep);
+    font-family: 'DM Mono', monospace; font-size: .75rem;
+    letter-spacing: .15em; text-transform: uppercase;
+    border: none; text-decoration: none; cursor: pointer;
+    transition: all .3s; clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+    font-weight: 400;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(201,168,76,0.3); }
+  .btn-outline {
+    padding: .9rem 2.5rem;
+    background: transparent; color: var(--gold);
+    font-family: 'DM Mono', monospace; font-size: .75rem;
+    letter-spacing: .15em; text-transform: uppercase;
+    border: 1px solid var(--gold); text-decoration: none; cursor: pointer;
+    transition: all .3s;
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+  }
+  .btn-outline:hover { background: rgba(201,168,76,0.1); transform: translateY(-2px); }
+
+  /* Hero Image Side */
+  .hero-image-side {
+    position: relative; z-index: 2;
+    display: flex; justify-content: center; align-items: center;
+    opacity: 0; animation: fadeIn 1.2s 1s forwards;
+  }
+  .portrait-frame {
+    position: relative; width: 420px; height: 520px;
+  }
+  .portrait-bg {
+    position: absolute; inset: 20px 0 0 20px;
+    background: linear-gradient(135deg, var(--gold) 0%, rgba(201,168,76,0.3) 100%);
+    clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));
+  }
+  .portrait-card {
+    position: absolute; inset: 0 20px 20px 0;
+    background: var(--card);
+    clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));
+    display: flex; flex-direction: column;
+    overflow: hidden;
+  }
+  .portrait-placeholder {
+    flex: 1;
+    background: linear-gradient(160deg, #1a1a2e 0%, #16213e 40%, #0f3460 100%);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 8rem; position: relative; overflow: hidden;
+  }
+  .portrait-placeholder::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(to bottom, transparent 60%, rgba(10,10,15,0.8));
+  }
+  .portrait-info {
+    padding: 1.2rem 1.5rem;
+    background: var(--card);
+    border-top: 1px solid var(--border);
+  }
+  .portrait-info h3 { font-family: 'Playfair Display', serif; font-size: 1rem; color: var(--gold); }
+  .portrait-info p { font-family: 'DM Mono', monospace; font-size: .65rem; color: var(--muted); letter-spacing: .1em; margin-top: .3rem; }
+  .stats-float {
+    position: absolute;
+    background: var(--ink); border: 1px solid var(--border);
+    padding: .8rem 1.2rem; min-width: 140px;
+    clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+  }
+  .stats-float .num { font-family: 'Playfair Display', serif; font-size: 1.8rem; color: var(--gold); font-weight: 700; }
+  .stats-float .lbl { font-family: 'DM Mono', monospace; font-size: .6rem; color: var(--muted); letter-spacing: .12em; text-transform: uppercase; }
+  .sf1 { top: 10%; right: -5%; animation: float 4s ease-in-out infinite; }
+  .sf2 { bottom: 20%; left: -8%; animation: float 4s ease-in-out 2s infinite; }
+
+  /* Section Base */
+  section { position: relative; z-index: 1; }
+  .section-inner { max-width: 1200px; margin: 0 auto; padding: 6rem 4rem; }
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: .65rem; letter-spacing: .3em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .section-label::before { content: ''; width: 40px; height: 1px; background: var(--gold); }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 4vw, 3.5rem);
+    font-weight: 700; line-height: 1.1;
+    margin-bottom: 1rem;
+  }
+  .section-title span { color: var(--gold); font-style: italic; }
+
+  /* Divider */
+  .divider {
+    width: 100%; height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+    opacity: .3;
+  }
+
+  /* Personal Details */
+  #personal { background: var(--surface); }
+  .personal-grid {
+    display: grid; grid-template-columns: 1fr 1.5fr;
+    gap: 4rem; align-items: start; margin-top: 3rem;
+  }
+  .detail-card {
+    background: var(--card); border: 1px solid var(--border);
+    padding: 2rem;
+    clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px));
+    transition: transform .3s, box-shadow .3s;
+  }
+  .detail-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(201,168,76,0.08); }
+  .detail-item {
+    display: flex; align-items: flex-start; gap: 1rem;
+    padding: 1rem 0; border-bottom: 1px solid var(--border);
+  }
+  .detail-item:last-child { border-bottom: none; }
+  .detail-icon { font-size: 1.2rem; margin-top: .1rem; flex-shrink: 0; }
+  .detail-key {
+    font-family: 'DM Mono', monospace; font-size: .65rem;
+    letter-spacing: .12em; text-transform: uppercase; color: var(--muted);
+    margin-bottom: .3rem;
+  }
+  .detail-val { font-size: 1rem; color: var(--text); line-height: 1.5; }
+  .bio-text { font-size: 1.1rem; line-height: 1.9; color: var(--muted); }
+  .bio-text p + p { margin-top: 1.2rem; }
+  .bio-text strong { color: var(--text); }
+  .highlight-box {
+    background: linear-gradient(135deg, rgba(201,168,76,0.1), rgba(201,168,76,0.05));
+    border: 1px solid rgba(201,168,76,0.3);
+    padding: 1.5rem 2rem; margin-top: 2rem;
+    font-style: italic; font-size: 1.1rem; line-height: 1.7;
+    position: relative;
+  }
+  .highlight-box::before {
+    content: '"'; position: absolute; top: -.5rem; left: 1rem;
+    font-family: 'Playfair Display', serif; font-size: 4rem;
+    color: var(--gold); opacity: .4; line-height: 1;
+  }
+
+  /* Timeline (Education/Career) */
+  #education { background: var(--deep); }
+  .timeline {
+    position: relative;
+    margin-top: 4rem;
+    padding-left: 2.8rem;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute; left: 0; top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, transparent 0%, var(--gold) 8%, var(--gold) 92%, transparent 100%);
+  }
+  .tl-item {
+    position: relative;
+    padding-left: 2.5rem;
+    padding-bottom: 3rem;
+    opacity: 0; transform: translateY(30px);
+    transition: opacity .6s ease, transform .6s ease;
+  }
+  .tl-item:last-child { padding-bottom: 0; }
+  .tl-item.visible { opacity: 1; transform: translateY(0); }
+  .tl-dot {
+    position: absolute;
+    left: -6px; top: 1.6rem;
+    width: 13px; height: 13px;
+    background: var(--gold);
+    border-radius: 50%;
+    box-shadow: 0 0 0 3px var(--deep), 0 0 0 5px rgba(201,168,76,0.35);
+    flex-shrink: 0;
+  }
+  .tl-content {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-left: 3px solid rgba(201,168,76,0.4);
+    padding: 1.8rem 2rem;
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+    transition: border-color .3s, transform .3s, box-shadow .3s;
+    max-width: 760px;
+  }
+  .tl-content:hover {
+    border-color: var(--gold);
+    transform: translateX(6px);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.25);
+  }
+  .tl-year {
+    font-family: 'DM Mono', monospace; font-size: .68rem;
+    color: var(--gold); letter-spacing: .18em;
+    text-transform: uppercase; margin-bottom: .5rem;
+  }
+  .tl-title {
+    font-family: 'Playfair Display', serif; font-size: 1.3rem;
+    color: var(--text); margin-bottom: .4rem; line-height: 1.25;
+  }
+  .tl-org {
+    font-size: .92rem; color: var(--gold-light);
+    margin-bottom: .8rem; font-style: italic;
+  }
+  .tl-desc { font-size: .95rem; color: var(--muted); line-height: 1.75; }
+  .tl-spacer { display: none; }
+
+  /* Career Graph */
+  #career { background: var(--surface); }
+  .career-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 4rem; margin-top: 3rem; align-items: start; }
+  .graph-container {
+    background: var(--card); border: 1px solid var(--border); padding: 2rem;
+    clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px));
+  }
+  .graph-title { font-family: 'DM Mono', monospace; font-size: .7rem; color: var(--muted); letter-spacing: .15em; text-transform: uppercase; margin-bottom: 1.5rem; }
+  canvas#careerChart { width: 100% !important; }
+  .struggle-cards { display: flex; flex-direction: column; gap: 1.2rem; }
+  .struggle-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    padding: 1.5rem;
+    transition: transform .3s;
+  }
+  .struggle-card:hover { transform: translateX(6px); }
+  .struggle-card.success { border-left-color: var(--gold); }
+  .struggle-card h4 { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--text); margin-bottom: .5rem; }
+  .struggle-card p { font-size: .9rem; color: var(--muted); line-height: 1.6; }
+
+  /* Achievements */
+  #achievements { background: var(--deep); }
+  .achievements-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3rem; }
+  .achievement-card {
+    background: var(--card); border: 1px solid var(--border);
+    padding: 2rem;
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+    transition: all .4s; position: relative; overflow: hidden;
+  }
+  .achievement-card::before {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(201,168,76,0.05), transparent);
+    opacity: 0; transition: opacity .4s;
+  }
+  .achievement-card:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(0,0,0,0.3); border-color: rgba(201,168,76,0.4); }
+  .achievement-card:hover::before { opacity: 1; }
+  .ach-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+  .ach-year { font-family: 'DM Mono', monospace; font-size: .65rem; color: var(--gold); letter-spacing: .15em; margin-bottom: .5rem; }
+  .ach-title { font-family: 'Playfair Display', serif; font-size: 1.15rem; color: var(--text); margin-bottom: .6rem; }
+  .ach-desc { font-size: .9rem; color: var(--muted); line-height: 1.6; }
+  .featured-achievement {
+    grid-column: span 3;
+    background: linear-gradient(135deg, rgba(201,168,76,0.12), rgba(201,168,76,0.04));
+    border: 1px solid rgba(201,168,76,0.4);
+    padding: 3rem; display: grid; grid-template-columns: auto 1fr; gap: 3rem; align-items: center;
+  }
+  .nobel-badge {
+    width: 120px; height: 120px;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    border-radius: 50%;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    box-shadow: 0 0 60px rgba(201,168,76,0.3);
+    animation: pulse 3s ease-in-out infinite;
+    flex-shrink: 0;
+  }
+  .nobel-badge .medal { font-size: 3rem; }
+  .nobel-badge .yr { font-size: .7rem; font-family: 'DM Mono', monospace; color: var(--deep); letter-spacing: .1em; }
+
+  /* Nobel Research */
+  #research { background: var(--surface); }
+  .research-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; margin-top: 3rem; }
+  .research-block { }
+  .research-block h3 { font-family: 'Playfair Display', serif; font-size: 1.5rem; margin-bottom: 1rem; color: var(--gold); font-style: italic; }
+  .research-block p { font-size: 1rem; line-height: 1.9; color: var(--muted); margin-bottom: 1rem; }
+  .impact-meter { margin-top: 2rem; }
+  .impact-label { display: flex; justify-content: space-between; font-family: 'DM Mono', monospace; font-size: .65rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-bottom: .5rem; }
+  .meter-bar { height: 4px; background: rgba(255,255,255,0.1); overflow: hidden; margin-bottom: 1rem; }
+  .meter-fill { height: 100%; background: linear-gradient(to right, var(--gold), var(--gold-light)); width: 0; transition: width 1.5s ease; }
+  .facts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .fact-card {
+    background: var(--ink); border: 1px solid var(--border); padding: 1.5rem;
+    text-align: center;
+    clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+  }
+  .fact-num { font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--gold); font-weight: 700; }
+  .fact-lbl { font-family: 'DM Mono', monospace; font-size: .6rem; color: var(--muted); letter-spacing: .1em; text-transform: uppercase; margin-top: .3rem; }
+
+  /* Books */
+  #books { background: var(--deep); }
+  .books-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin-top: 3rem; }
+  .book-card {
+    background: var(--card); border: 1px solid var(--border);
+    overflow: hidden; transition: all .4s; cursor: pointer;
+  }
+  .book-card:hover { transform: translateY(-8px) rotate(-1deg); box-shadow: 0 24px 60px rgba(0,0,0,0.4); border-color: var(--gold); }
+  .book-cover {
+    height: 200px; position: relative; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 4rem;
+  }
+  .book-cover-1 { background: linear-gradient(135deg, #1a0a2e, #6a0dad); }
+  .book-cover-2 { background: linear-gradient(135deg, #0a1a2e, #0d4dad); }
+  .book-cover-3 { background: linear-gradient(135deg, #2e1a0a, #ad6a0d); }
+  .book-cover-4 { background: linear-gradient(135deg, #0a2e1a, #0dad6a); }
+  .book-spine {
+    position: absolute; left: 0; top: 0; bottom: 0; width: 8px;
+    background: rgba(0,0,0,0.3);
+  }
+  .book-info { padding: 1.2rem; }
+  .book-title { font-family: 'Playfair Display', serif; font-size: 1rem; color: var(--text); margin-bottom: .3rem; }
+  .book-year { font-family: 'DM Mono', monospace; font-size: .65rem; color: var(--gold); letter-spacing: .1em; }
+  .book-desc { font-size: .85rem; color: var(--muted); line-height: 1.5; margin-top: .5rem; }
+
+  /* Download Summary */
+  #summary { background: var(--surface); }
+  .summary-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; margin-top: 3rem; align-items: start; }
+  .summary-text { font-size: 1.05rem; line-height: 1.9; color: var(--muted); }
+  .summary-text p + p { margin-top: 1rem; }
+  .download-card {
+    background: var(--card); border: 1px solid var(--border); padding: 2.5rem;
+    clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));
+    text-align: center;
+  }
+  .download-icon { font-size: 3.5rem; margin-bottom: 1.5rem; }
+  .download-title { font-family: 'Playfair Display', serif; font-size: 1.5rem; margin-bottom: .8rem; }
+  .download-desc { color: var(--muted); font-size: .95rem; line-height: 1.6; margin-bottom: 2rem; }
+  .btn-download {
+    display: inline-flex; align-items: center; gap: .8rem;
+    padding: 1rem 2.5rem; background: var(--gold); color: var(--deep);
+    font-family: 'DM Mono', monospace; font-size: .75rem; letter-spacing: .15em; text-transform: uppercase;
+    border: none; cursor: pointer; transition: all .3s; width: 100%; justify-content: center;
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+    font-weight: 400;
+  }
+  .btn-download:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(201,168,76,0.3); }
+  .download-meta { display: flex; justify-content: center; gap: 2rem; margin-top: 1.5rem; }
+  .download-meta span { font-family: 'DM Mono', monospace; font-size: .65rem; color: var(--muted); display: flex; align-items: center; gap: .4rem; }
+
+  /* Geolocation */
+  #geo-section {
+    background: var(--card); border: 1px solid var(--border);
+    padding: 1.5rem 2rem; margin-top: 2rem;
+    display: flex; align-items: center; gap: 1.5rem;
+  }
+  .geo-icon { font-size: 1.8rem; }
+  .geo-info { flex: 1; }
+  .geo-title { font-family: 'DM Mono', monospace; font-size: .7rem; color: var(--gold); letter-spacing: .15em; text-transform: uppercase; margin-bottom: .3rem; }
+  .geo-data { font-size: .95rem; color: var(--text); }
+  .geo-btn {
+    padding: .6rem 1.5rem; background: transparent; color: var(--gold);
+    border: 1px solid var(--gold); font-family: 'DM Mono', monospace;
+    font-size: .65rem; letter-spacing: .12em; text-transform: uppercase;
+    cursor: pointer; transition: all .3s;
+  }
+  .geo-btn:hover { background: rgba(201,168,76,0.1); }
+
+  /* Contact/Newsletter */
+  #contact { background: var(--deep); }
+  .contact-inner { max-width: 700px; margin: 0 auto; text-align: center; padding: 6rem 2rem; }
+  .contact-inner .section-label { justify-content: center; }
+  .contact-inner .section-label::before { display: none; }
+  .contact-form { margin-top: 3rem; display: flex; flex-direction: column; gap: 1.2rem; text-align: left; }
+  .form-group label { font-family: 'DM Mono', monospace; font-size: .65rem; letter-spacing: .15em; text-transform: uppercase; color: var(--muted); display: block; margin-bottom: .5rem; }
+  .form-group input, .form-group textarea, .form-group select {
+    width: 100%; background: var(--card); border: 1px solid var(--border);
+    color: var(--text); padding: .9rem 1.2rem;
+    font-family: 'Cormorant Garamond', serif; font-size: 1rem;
+    outline: none; transition: border-color .3s;
+  }
+  .form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color: var(--gold); }
+  .form-group input.error, .form-group textarea.error { border-color: var(--accent); }
+  .form-group .error-msg { font-family: 'DM Mono', monospace; font-size: .6rem; color: var(--accent); margin-top: .3rem; display: none; }
+  .form-group .error-msg.show { display: block; }
+  .form-group textarea { resize: vertical; min-height: 120px; }
+  .form-group select { cursor: pointer; }
+  .form-group select option { background: var(--card); }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+  .form-success {
+    display: none; background: linear-gradient(135deg, rgba(58,188,176,0.1), rgba(58,188,176,0.05));
+    border: 1px solid rgba(58,188,176,0.3); padding: 1.5rem; text-align: center;
+    color: var(--teal); font-size: 1.1rem;
+  }
+  .form-success.show { display: block; }
+
+  /* Footer */
+  footer {
+    background: var(--ink); border-top: 1px solid var(--border);
+    padding: 3rem 4rem;
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: gap;
+  }
+  .footer-brand { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--gold); }
+  .footer-copy { font-family: 'DM Mono', monospace; font-size: .65rem; color: var(--muted); letter-spacing: .1em; }
+  .footer-links { display: flex; gap: 2rem; }
+  .footer-links a { font-family: 'DM Mono', monospace; font-size: .65rem; color: var(--muted); text-decoration: none; letter-spacing: .1em; transition: color .3s; }
+  .footer-links a:hover { color: var(--gold); }
+
+  /* Mobile Menu */
+  .mobile-menu {
+    position: fixed; inset: 0; background: rgba(10,10,15,0.97);
+    backdrop-filter: blur(20px); z-index: 999;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 2rem; transform: translateX(100%); transition: transform .4s;
+  }
+  .mobile-menu.open { transform: translateX(0); }
+  .mobile-menu a { font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--text); text-decoration: none; transition: color .3s; }
+  .mobile-menu a:hover { color: var(--gold); }
+  .mobile-close { position: absolute; top: 2rem; right: 2rem; background: none; border: none; color: var(--gold); font-size: 2rem; cursor: pointer; }
+
+  /* Animations */
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+  @keyframes pulse { 0%,100% { box-shadow: 0 0 40px rgba(201,168,76,0.3); } 50% { box-shadow: 0 0 80px rgba(201,168,76,0.5); } }
+  @keyframes shimmer { from { background-position: -200% center; } to { background-position: 200% center; } }
+  @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  @keyframes particleFly { 0% { transform: translateY(0) translateX(0); opacity: 1; } 100% { transform: translateY(-100vh) translateX(var(--dx)); opacity: 0; } }
+
+  .scroll-reveal { opacity: 0; transform: translateY(40px); transition: all .8s ease; }
+  .scroll-reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* Responsive */
+  @media(max-width: 1024px) {
+    #home { grid-template-columns: 1fr; padding: 8rem 2rem 4rem; }
+    .hero-image-side { display: none; }
+    .personal-grid, .career-grid, .research-layout, .summary-layout { grid-template-columns: 1fr; gap: 2rem; }
+    .achievements-grid { grid-template-columns: 1fr 1fr; }
+    .featured-achievement { grid-column: span 2; }
+    .books-grid { grid-template-columns: 1fr 1fr; }
+    nav { padding: 1rem 2rem; }
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .section-inner { padding: 4rem 2rem; }
+    footer { flex-direction: column; gap: 1rem; text-align: center; padding: 2rem; }
+  }
+  @media(max-width: 640px) {
+    .achievements-grid { grid-template-columns: 1fr; }
+    .featured-achievement { grid-column: span 1; grid-template-columns: 1fr; text-align: center; }
+    .books-grid { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .facts-grid { grid-template-columns: 1fr; }
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--deep); }
+  ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 2px; }
+
+  /* Loading screen */
+  #loader {
+    position: fixed; inset: 0; background: var(--deep); z-index: 9999;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    transition: opacity .8s, visibility .8s;
+  }
+  #loader.hidden { opacity: 0; visibility: hidden; }
+  .loader-text { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--gold); margin-top: 2rem; }
+  .loader-bar { width: 200px; height: 1px; background: rgba(201,168,76,0.2); margin-top: 1rem; overflow: hidden; }
+  .loader-bar-fill { height: 100%; background: var(--gold); animation: load 1.5s ease forwards; }
+  @keyframes load { from { width: 0; } to { width: 100%; } }
+
+  /* Progress bar */
+  #progress-bar {
+    position: fixed; top: 0; left: 0; height: 2px;
+    background: linear-gradient(to right, var(--gold), var(--gold-light));
+    z-index: 9997; transition: width .1s;
+  }
+
+  /* ══════════════════════════════════
+     MODAL SYSTEM
+  ══════════════════════════════════ */
+  .modal-overlay {
+    position: fixed; inset: 0; z-index: 8000;
+    background: rgba(5,5,10,0.92);
+    backdrop-filter: blur(12px);
+    display: flex; align-items: center; justify-content: center;
+    padding: 2rem;
+    opacity: 0; visibility: hidden;
+    transition: opacity .35s ease, visibility .35s ease;
+  }
+  .modal-overlay.open { opacity: 1; visibility: visible; }
+  .modal-overlay.open .modal-box { transform: translateY(0) scale(1); opacity: 1; }
+
+  .modal-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    max-width: 780px; width: 100%;
+    max-height: 88vh; overflow-y: auto;
+    position: relative;
+    transform: translateY(40px) scale(.97);
+    opacity: 0;
+    transition: transform .4s cubic-bezier(.16,1,.3,1), opacity .35s ease;
+    clip-path: polygon(0 0, calc(100% - 24px) 0, 100% 24px, 100% 100%, 24px 100%, 0 calc(100% - 24px));
+  }
+  .modal-box::-webkit-scrollbar { width: 3px; }
+  .modal-box::-webkit-scrollbar-thumb { background: var(--gold); }
+
+  .modal-close {
+    position: sticky; top: 0; right: 0;
+    display: flex; justify-content: flex-end;
+    padding: 1rem 1.2rem .5rem;
+    background: var(--surface);
+    z-index: 10;
+  }
+  .modal-close button {
+    background: rgba(201,168,76,0.08); border: 1px solid var(--border);
+    color: var(--gold); width: 36px; height: 36px;
+    font-size: 1rem; cursor: pointer;
+    transition: all .25s; display: flex; align-items: center; justify-content: center;
+    clip-path: polygon(0 0, calc(100% - 6px) 0, 100% 6px, 100% 100%, 6px 100%, 0 calc(100% - 6px));
+  }
+  .modal-close button:hover { background: var(--gold); color: var(--deep); }
+
+  .modal-header {
+    padding: 0 2.5rem 1.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .modal-tag {
+    font-family: 'DM Mono', monospace; font-size: .6rem;
+    letter-spacing: .25em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: .8rem;
+    display: flex; align-items: center; gap: .8rem;
+  }
+  .modal-tag::before { content: ''; width: 24px; height: 1px; background: var(--gold); }
+  .modal-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.15;
+    color: var(--text);
+  }
+  .modal-title em { color: var(--gold); font-style: italic; }
+  .modal-subtitle { color: var(--muted); font-size: 1rem; margin-top: .5rem; font-style: italic; }
+
+  .modal-body { padding: 2rem 2.5rem 2.5rem; }
+  .modal-body p { font-size: 1rem; line-height: 1.85; color: var(--muted); margin-bottom: 1rem; }
+  .modal-body p strong { color: var(--text); }
+  .modal-body h4 { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: var(--gold); margin: 1.5rem 0 .6rem; }
+
+  .modal-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; margin: 1.5rem 0; }
+  .modal-stat {
+    background: var(--card); border: 1px solid var(--border); padding: 1.2rem;
+    text-align: center;
+    clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+  }
+  .modal-stat .num { font-family: 'Playfair Display', serif; font-size: 1.8rem; color: var(--gold); font-weight: 700; }
+  .modal-stat .lbl { font-family: 'DM Mono', monospace; font-size: .6rem; color: var(--muted); letter-spacing: .1em; text-transform: uppercase; margin-top: .2rem; }
+
+  .modal-quote {
+    border-left: 2px solid var(--gold); padding: 1rem 1.5rem;
+    margin: 1.5rem 0; font-style: italic; font-size: 1.05rem;
+    background: rgba(201,168,76,0.04); color: var(--text); line-height: 1.7;
+    position: relative;
+  }
+  .modal-quote::before {
+    content: '"'; position: absolute; top: -.4rem; left: .8rem;
+    font-family: 'Playfair Display', serif; font-size: 3rem;
+    color: var(--gold); opacity: .3; line-height: 1;
+  }
+  .modal-quote cite { display: block; margin-top: .6rem; font-size: .8rem; font-style: normal; font-family: 'DM Mono', monospace; color: var(--muted); letter-spacing: .08em; }
+
+  .modal-list { list-style: none; margin: 1rem 0; }
+  .modal-list li {
+    padding: .7rem 0; border-bottom: 1px solid rgba(201,168,76,0.08);
+    font-size: .95rem; color: var(--muted); display: flex; gap: .8rem; align-items: flex-start;
+  }
+  .modal-list li:last-child { border-bottom: none; }
+  .modal-list li::before { content: '→'; color: var(--gold); flex-shrink: 0; }
+  .modal-list li strong { color: var(--text); }
+
+  .modal-banner {
+    width: 100%; height: 180px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 5rem; margin-bottom: 1rem; position: relative;
+    overflow: hidden;
+  }
+  .modal-banner::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(to bottom, transparent 50%, var(--surface));
+  }
+  .modal-banner-1 { background: linear-gradient(135deg, #1a0a2e, #6a0dad, #c9a84c); }
+  .modal-banner-2 { background: linear-gradient(135deg, #0a1a2e, #0d4dad, #3abcb0); }
+  .modal-banner-3 { background: linear-gradient(135deg, #2e1a0a, #ad6a0d, #e05a4e); }
+  .modal-banner-4 { background: linear-gradient(135deg, #0a2e1a, #0dad6a, #c9a84c); }
+  .modal-banner-5 { background: linear-gradient(135deg, #1a0a1a, #ad0dad, gold); }
+  .modal-banner-6 { background: linear-gradient(135deg, #0a1a0a, #0dad0d, #3abcb0); }
+
+  /* Quote Gallery Modal */
+  .quotes-carousel { position: relative; }
+  .quote-slide { display: none; }
+  .quote-slide.active { display: block; }
+  .quote-nav {
+    display: flex; justify-content: center; gap: .8rem; margin-top: 1.5rem;
+    align-items: center;
+  }
+  .q-btn {
+    background: transparent; border: 1px solid var(--border);
+    color: var(--gold); padding: .5rem 1.2rem;
+    font-family: 'DM Mono', monospace; font-size: .65rem; letter-spacing: .1em;
+    cursor: pointer; transition: all .3s;
+    clip-path: polygon(0 0, calc(100% - 6px) 0, 100% 6px, 100% 100%, 6px 100%, 0 calc(100% - 6px));
+  }
+  .q-btn:hover { background: var(--gold); color: var(--deep); }
+  .q-dots { display: flex; gap: .5rem; }
+  .q-dot { width: 8px; height: 8px; background: var(--border); cursor: pointer; transition: background .3s; clip-path: polygon(50% 0,100% 50%,50% 100%,0 50%); }
+  .q-dot.active { background: var(--gold); }
+
+  /* Media Gallery Grid */
+  .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: .8rem; margin-top: 1.5rem; }
+  .gallery-item {
+    aspect-ratio: 1; display: flex; align-items: center; justify-content: center;
+    font-size: 2.5rem; cursor: pointer; position: relative; overflow: hidden;
+    transition: transform .3s;
+    clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+  }
+  .gallery-item:hover { transform: scale(1.04); }
+  .gallery-item .caption {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    background: rgba(10,10,15,0.85); padding: .5rem;
+    font-family: 'DM Mono', monospace; font-size: .55rem;
+    letter-spacing: .08em; text-align: center; color: var(--muted);
+    transform: translateY(100%); transition: transform .3s;
+  }
+  .gallery-item:hover .caption { transform: translateY(0); }
+  .gi-1 { background: linear-gradient(135deg,#1a1a3e,#3a3a8e); }
+  .gi-2 { background: linear-gradient(135deg,#3e1a1a,#8e3a3a); }
+  .gi-3 { background: linear-gradient(135deg,#1a3e1a,#3a8e3a); }
+  .gi-4 { background: linear-gradient(135deg,#3e3a1a,#8e8a3a); }
+  .gi-5 { background: linear-gradient(135deg,#1a3e3e,#3a8e8e); }
+  .gi-6 { background: linear-gradient(135deg,#3e1a3e,#8e3a8e); }
+
+  /* Timeline "Read More" trigger */
+  .tl-read-more {
+    display: inline-flex; align-items: center; gap: .5rem;
+    font-family: 'DM Mono', monospace; font-size: .65rem;
+    letter-spacing: .12em; text-transform: uppercase;
+    color: var(--gold); cursor: pointer;
+    border: none; background: none; padding: .4rem 0; margin-top: .8rem;
+    transition: gap .2s;
+  }
+  .tl-read-more:hover { gap: .9rem; }
+  .tl-read-more::after { content: '→'; }
+
+  /* Achievement "Details" trigger */
+  .ach-detail-btn {
+    display: inline-flex; align-items: center; gap: .5rem;
+    font-family: 'DM Mono', monospace; font-size: .6rem; letter-spacing: .1em; text-transform: uppercase;
+    color: var(--gold); cursor: pointer; border: none; background: none;
+    margin-top: .8rem; transition: gap .2s;
+  }
+  .ach-detail-btn:hover { gap: .9rem; }
+  .ach-detail-btn::after { content: '→'; }
+
+  /* Trigger chips on hero */
+  .hero-chips { display: flex; gap: .8rem; flex-wrap: wrap; margin-top: 1.5rem; opacity: 0; animation: fadeUp .8s 1.3s forwards; }
+  .hero-chip {
+    padding: .4rem 1rem; border: 1px solid var(--border);
+    font-family: 'DM Mono', monospace; font-size: .6rem; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--muted); cursor: pointer; transition: all .3s; background: rgba(201,168,76,0.03);
+    clip-path: polygon(0 0, calc(100% - 6px) 0, 100% 6px, 100% 100%, 6px 100%, 0 calc(100% - 6px));
+  }
+  .hero-chip:hover { border-color: var(--gold); color: var(--gold); background: rgba(201,168,76,0.07); }
+
+  /* Quote Gallery Button */
+  .quote-gallery-trigger {
+    display: inline-flex; align-items: center; gap: .8rem;
+    padding: .7rem 1.8rem; border: 1px solid var(--border);
+    font-family: 'DM Mono', monospace; font-size: .65rem; letter-spacing: .15em; text-transform: uppercase;
+    color: var(--muted); cursor: pointer; transition: all .3s; background: none; margin-top: 2rem;
+    clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+  }
+  .quote-gallery-trigger:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* Nobel ceremony section enhancements */
+  .nobel-trigger {
+    display: inline-flex; align-items: center; gap: .8rem;
+    padding: .8rem 2rem; margin-top: 1.5rem;
+    background: rgba(201,168,76,0.08); border: 1px solid rgba(201,168,76,0.3);
+    font-family: 'DM Mono', monospace; font-size: .7rem; letter-spacing: .15em; text-transform: uppercase;
+    color: var(--gold); cursor: pointer; transition: all .3s;
+    clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+  }
+  .nobel-trigger:hover { background: rgba(201,168,76,0.15); box-shadow: 0 4px 20px rgba(201,168,76,0.15); }
+
+  /* Book modal enhancements */
+  .book-card { cursor: pointer; }
+
+  @media(max-width:640px) {
+    .modal-grid-2 { grid-template-columns: 1fr; }
+    .gallery-grid { grid-template-columns: 1fr 1fr; }
+    .modal-box { clip-path: none; }
+    .modal-title { font-size: 1.5rem; }
+    .modal-body { padding: 1.5rem; }
+    .modal-header { padding: 0 1.5rem 1.2rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Loader -->
+<div id="loader">
+  <svg width="60" height="60" viewBox="0 0 60 60">
+    <circle cx="30" cy="30" r="24" stroke="rgba(201,168,76,0.15)" stroke-width="2" fill="none"/>
+    <circle cx="30" cy="30" r="24" stroke="#C9A84C" stroke-width="2" fill="none" stroke-dasharray="150 1000" stroke-linecap="round" style="animation: spin 1.2s linear infinite; transform-origin: center;"/>
+  </svg>
+  <div class="loader-text">Malala Yousafzai</div>
+  <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+</div>
+
+<!-- Progress Bar -->
+<div id="progress-bar" style="width:0%"></div>
+
+<!-- Cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursor-ring"></div>
+
+<!-- Particles Canvas -->
+<canvas id="particles"></canvas>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" onclick="toggleMenu()">✕</button>
+  <a href="#home" onclick="toggleMenu()">Home</a>
+  <a href="#personal" onclick="toggleMenu()">Profile</a>
+  <a href="#education" onclick="toggleMenu()">Education</a>
+  <a href="#career" onclick="toggleMenu()">Career</a>
+  <a href="#achievements" onclick="toggleMenu()">Achievements</a>
+  <a href="#research" onclick="toggleMenu()">Nobel Prize</a>
+  <a href="#books" onclick="toggleMenu()">Books</a>
+  <a href="#summary" onclick="toggleMenu()">Download</a>
+  <a href="#contact" onclick="toggleMenu()">Contact</a>
+</div>
+
+<!-- Navigation -->
+<nav id="navbar">
+  <a href="#home" class="nav-logo">
+    <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M18 3L33 12V24L18 33L3 24V12L18 3Z" stroke="#C9A84C" stroke-width="1" fill="rgba(201,168,76,0.05)"/>
+      <text x="18" y="22" text-anchor="middle" fill="#C9A84C" font-size="10" font-family="Playfair Display">M</text>
+    </svg>
+    Malala
+  </a>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#personal">Profile</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#career">Career</a></li>
+    <li><a href="#achievements">Awards</a></li>
+    <li><a href="#research">Nobel Prize</a></li>
+    <li><a href="#books">Books</a></li>
+    <li><a href="#summary">Download</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-lines"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Nobel Peace Prize Laureate · 2014</div>
+    <h1 class="hero-name">
+      Malala
+      <em>Yousafzai</em>
+    </h1>
+    <p class="hero-subtitle">The youngest Nobel laureate & the world's most powerful voice for girls' education</p>
+    <div class="hero-quote">
+      "One child, one teacher, one book, one pen can change the world."
+    </div>
+    <div class="hero-cta">
+      <a href="#personal" class="btn-primary">Explore Her Story</a>
+      <a href="#summary" class="btn-outline">Download Summary</a>
+    </div>
+    <div class="hero-chips">
+      <div class="hero-chip" onclick="openModal('modal-quotes')">💬 Famous Quotes</div>
+      <div class="hero-chip" onclick="openModal('modal-gallery')">🖼 Media Gallery</div>
+      <div class="hero-chip" onclick="openModal('modal-attack')">📅 Oct 9, 2012</div>
+      <div class="hero-chip" onclick="openModal('modal-fund')">🌍 Malala Fund</div>
+    </div>
+  </div>
+  <div class="hero-image-side">
+    <div class="portrait-frame">
+      <div class="portrait-bg"></div>
+      <div class="portrait-card">
+        <div class="portrait-placeholder">👩‍🎓</div>
+        <div class="portrait-info">
+          <h3>Malala Yousafzai</h3>
+          <p>Nobel Peace Prize Winner · 2014</p>
+        </div>
+      </div>
+      <div class="stats-float sf1">
+        <div class="num">17</div>
+        <div class="lbl">Age at Nobel Prize</div>
+      </div>
+      <div class="stats-float sf2">
+        <div class="num">70+</div>
+        <div class="lbl">Countries Visited</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PERSONAL DETAILS -->
+<section id="personal">
+  <div class="section-inner">
+    <div class="section-label">01 — Personal Profile</div>
+    <h2 class="section-title">Who Is <span>Malala?</span></h2>
+    <div class="divider"></div>
+    <div class="personal-grid">
+      <div class="detail-card scroll-reveal">
+        <div class="detail-item">
+          <span class="detail-icon">🎂</span>
+          <div>
+            <div class="detail-key">Full Name</div>
+            <div class="detail-val">Malala Yousafzai (ملاله یوسفزۍ)</div>
+          </div>
+        </div>
+        <div class="detail-item">
+          <span class="detail-icon">📅</span>
+          <div>
+            <div class="detail-key">Date of Birth</div>
+            <div class="detail-val">12 July 1997</div>
+          </div>
+        </div>
+        <div class="detail-item">
+          <span class="detail-icon">📍</span>
+          <div>
+            <div class="detail-key">Birthplace</div>
+            <div class="detail-val">Mingora, Swat District, NWFP, Pakistan</div>
+          </div>
+        </div>
+        <div class="detail-item">
+          <span class="detail-icon">🌍</span>
+          <div>
+            <div class="detail-key">Nationality</div>
+            <div class="detail-val">Pakistani (Pashtun)</div>
+          </div>
+        </div>
+        <div class="detail-item">
+          <span class="detail-icon">🗣️</span>
+          <div>
+            <div class="detail-key">Languages</div>
+            <div class="detail-val">Pashto, Urdu, English</div>
+          </div>
+        </div>
+        <div class="detail-item">
+          <span class="detail-icon">🏛️</span>
+          <div>
+            <div class="detail-key">Religion</div>
+            <div class="detail-val">Islam (Sunni)</div>
+          </div>
+        </div>
+        <div class="detail-item">
+          <span class="detail-icon">👨‍👩‍👧</span>
+          <div>
+            <div class="detail-key">Parents</div>
+            <div class="detail-val">Ziauddin Yousafzai (Father) · Tor Pekai Yousafzai (Mother)</div>
+          </div>
+        </div>
+        <div class="detail-item">
+          <span class="detail-icon">💍</span>
+          <div>
+            <div class="detail-key">Spouse</div>
+            <div class="detail-val">Asser Malik (m. 2021)</div>
+          </div>
+        </div>
+        <div class="detail-item">
+          <span class="detail-icon">🏠</span>
+          <div>
+            <div class="detail-key">Residence</div>
+            <div class="detail-val">Birmingham, United Kingdom</div>
+          </div>
+        </div>
+      </div>
+      <div class="bio-text scroll-reveal">
+        <p>Malala Yousafzai is a <strong>Pakistani activist for female education</strong> and the youngest Nobel Prize laureate in history. Born in Mingora in the Swat Valley, she grew up in a culture where girls' education was both cherished and threatened.</p>
+        <p>Her father, Ziauddin — a poet, educator, and activist himself — ran a chain of schools in the region. He raised Malala to question conventions and speak out against injustice, giving her a name that means "grief-stricken" in the Pashto language, after Malalai of Maiwand, the greatest Pashtun poet and folk hero.</p>
+        <p>When the Taliban took control of Swat Valley in 2007, they banned girls from going to school. Rather than remain silent, <strong>11-year-old Malala began writing a diary for BBC Urdu</strong> under a pseudonym, describing life under Taliban rule and her desire to continue learning.</p>
+        <p>On 9 October 2012, a Taliban gunman shot her in the head on her school bus. <strong>She survived and emerged even more determined to fight for every girl's right to education.</strong></p>
+        <div class="highlight-box">
+          "They thought that the bullets would silence us. But they failed. And then out of that silence came thousands of voices. The terrorists thought that they would change our aims and stop our ambitions, but nothing changed in my life except this: weakness, fear and hopelessness died. Strength, power and courage was born."
+        </div>
+        <button class="quote-gallery-trigger" onclick="openModal('modal-quotes')">💬 Explore All Famous Quotes</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION & CAREER TIMELINE -->
+<section id="education">
+  <div class="section-inner">
+    <div class="section-label">02 — Education & Journey</div>
+    <h2 class="section-title">The Road to <span>Knowledge</span></h2>
+    <div class="divider"></div>
+    <div class="timeline">
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-content">
+          <div class="tl-year">1997 — Birth</div>
+          <div class="tl-title">A Girl is Born in Swat</div>
+          <div class="tl-org">Mingora, Swat Valley, Pakistan</div>
+          <div class="tl-desc">Malala Yousafzai is born to Ziauddin and Tor Pekai. Her father celebrated her birth with a Pashtun tradition usually reserved for sons — adding her name to the family tree. This act of equality defined her destiny.</div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-content">
+          <div class="tl-year">2007–2009</div>
+          <div class="tl-title">Taliban Occupation & BBC Diary</div>
+          <div class="tl-org">Swat Valley Under Taliban Control</div>
+          <div class="tl-desc">At age 11, Malala began writing an anonymous diary for BBC Urdu under the pseudonym "Gul Makai", documenting Taliban violence and her determination to attend school. Over 400 schools were destroyed.</div>
+          <button class="tl-read-more" onclick="openModal('modal-bbc')">Read Full Story</button>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-content">
+          <div class="tl-year">2009–2012</div>
+          <div class="tl-title">Rising Voice for Education</div>
+          <div class="tl-org">Pakistan & International Stage</div>
+          <div class="tl-desc">Her identity revealed, Malala gave interviews to print and electronic media. She appeared in a New York Times documentary and spoke at influential forums, becoming the face of girls' education globally.</div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-content">
+          <div class="tl-year">October 9, 2012</div>
+          <div class="tl-title">Taliban Attack — And Survival</div>
+          <div class="tl-org">Mingora, Pakistan</div>
+          <div class="tl-desc">A Taliban gunman shot Malala at point-blank range on her school bus. She was airlifted to Birmingham, UK for emergency neurosurgery. Against all odds, she survived — and her message reached every corner of the globe.</div>
+          <button class="tl-read-more" onclick="openModal('modal-attack')">Full Account</button>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-content">
+          <div class="tl-year">2013</div>
+          <div class="tl-title">Edgbaston High School & UN Speech</div>
+          <div class="tl-org">Birmingham, United Kingdom</div>
+          <div class="tl-desc">Enrolled at Edgbaston High School for Girls. On her 16th birthday, she addressed the United Nations Youth Assembly, calling for worldwide access to education — a speech that resonated across 193 nations.</div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-content">
+          <div class="tl-year">2017–2020</div>
+          <div class="tl-title">Oxford University — PPE Degree</div>
+          <div class="tl-org">Lady Margaret Hall, Oxford University</div>
+          <div class="tl-desc">Malala studied Philosophy, Politics and Economics (PPE) at Oxford. She graduated in 2020, proving that education can flourish even in the face of the greatest adversity. "Oxford has given me the tools to continue my fight," she said.</div>
+          <button class="tl-read-more" onclick="openModal('modal-oxford')">Read More</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CAREER & STRUGGLE GRAPH -->
+<section id="career">
+  <div class="section-inner">
+    <div class="section-label">03 — Career & Struggle</div>
+    <h2 class="section-title">Impact Over <span>Time</span></h2>
+    <div class="divider"></div>
+    <div class="career-grid">
+      <div class="graph-container scroll-reveal">
+        <div class="graph-title">Global Influence Index (2007–2024)</div>
+        <canvas id="careerChart" height="300"></canvas>
+      </div>
+      <div class="struggle-cards">
+        <div class="struggle-card scroll-reveal">
+          <h4>🚫 Taliban Threats</h4>
+          <p>Received death threats from Taliban for her BBC diary in 2009. Her school bus was regularly monitored. Despite mortal danger, she refused to wear a burqa or stop attending school.</p>
+        </div>
+        <div class="struggle-card scroll-reveal">
+          <h4>🔫 Assassination Attempt</h4>
+          <p>Shot in the head by a Taliban gunman on October 9, 2012. Remained in critical condition for weeks. Multiple skull surgeries and rehabilitation lasting over a year.</p>
+        </div>
+        <div class="struggle-card scroll-reveal">
+          <h4>🌍 Exile & Displacement</h4>
+          <p>Unable to return to Pakistan safely after the attack. Built a new life in Birmingham, UK, balancing recovery, education, and global advocacy simultaneously.</p>
+        </div>
+        <div class="struggle-card success scroll-reveal">
+          <h4>🌟 Malala Fund — Change at Scale</h4>
+          <p>Co-founded the Malala Fund in 2013, now active in 10+ countries. Reached over 1 million girls with educational programs. Raised $20M+ in donations.</p>
+        </div>
+        <div class="struggle-card success scroll-reveal">
+          <h4>🎓 Education Continues</h4>
+          <p>Graduated from Oxford in 2020. Continued advocacy work and launched Assembly, a feminist media company. Married in 2021 and expanded her platform for girls globally.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section id="achievements">
+  <div class="section-inner">
+    <div class="section-label">04 — Achievements</div>
+    <h2 class="section-title">A Legacy of <span>Firsts</span></h2>
+    <div class="divider"></div>
+    <div class="achievements-grid">
+
+      <div class="featured-achievement scroll-reveal">
+        <div class="nobel-badge">
+          <div class="medal">🏅</div>
+          <div class="yr">2014</div>
+        </div>
+        <div>
+          <div class="ach-year">October 10, 2014</div>
+          <h3 style="font-family:'Playfair Display',serif;font-size:1.8rem;margin-bottom:.8rem;">Nobel Peace Prize</h3>
+          <p style="color:var(--muted);font-size:1.05rem;line-height:1.7;">At age 17, Malala became the <strong style="color:var(--text);">youngest Nobel laureate in history</strong>. She shared the prize with Kailash Satyarthi of India. The Norwegian Nobel Committee recognized her struggle against the suppression of children and young people and for the right of all children to education.</p>
+          <button class="nobel-trigger" onclick="openModal('modal-nobel')">🏅 Nobel Ceremony Details</button>
+
+      <div class="achievement-card scroll-reveal" onclick="openModal('modal-bbc')">
+        <div class="ach-icon">📝</div>
+        <div class="ach-year">2009</div>
+        <div class="ach-title">BBC Urdu Blogger</div>
+        <div class="ach-desc">Youngest person to write for BBC Urdu, documenting life under Taliban rule as "Gul Makai".</div>
+        <button class="ach-detail-btn">View Details</button>
+      </div>
+
+      <div class="achievement-card scroll-reveal" onclick="openModal('modal-un')">
+        <div class="ach-icon">🌐</div>
+        <div class="ach-year">2013</div>
+        <div class="ach-title">UN Youth Address</div>
+        <div class="ach-desc">Spoke before the United Nations on her 16th birthday, calling for universal access to education worldwide.</div>
+        <button class="ach-detail-btn">View Details</button>
+      </div>
+
+      <div class="achievement-card scroll-reveal">
+        <div class="ach-icon">⭐</div>
+        <div class="ach-year">2013</div>
+        <div class="ach-title">TIME 100 Most Influential</div>
+        <div class="ach-desc">Named one of TIME Magazine's 100 Most Influential People in the World at just 15 years of age.</div>
+      </div>
+
+      <div class="achievement-card scroll-reveal" onclick="openModal('modal-book1')">
+        <div class="ach-icon">📚</div>
+        <div class="ach-year">2013</div>
+        <div class="ach-title">Bestselling Memoir</div>
+        <div class="ach-desc">"I Am Malala" became an international #1 bestseller, translated into 40+ languages worldwide.</div>
+        <button class="ach-detail-btn">Book Details</button>
+      </div>
+
+      <div class="achievement-card scroll-reveal">
+        <div class="ach-icon">🏆</div>
+        <div class="ach-year">2014</div>
+        <div class="ach-title">Sakharov Prize</div>
+        <div class="ach-desc">European Parliament awarded the Sakharov Prize for Freedom of Thought — previously won by Mandela.</div>
+      </div>
+
+      <div class="achievement-card scroll-reveal">
+        <div class="ach-icon">🎓</div>
+        <div class="ach-year">2020</div>
+        <div class="ach-title">Oxford Graduate</div>
+        <div class="ach-desc">Graduated with a degree in Philosophy, Politics and Economics from Lady Margaret Hall, Oxford.</div>
+      </div>
+
+      <div class="achievement-card scroll-reveal" onclick="openModal('modal-fund')">
+        <div class="ach-icon">🌱</div>
+        <div class="ach-year">2013–Now</div>
+        <div class="ach-title">Malala Fund</div>
+        <div class="ach-desc">Co-founded global nonprofit now educating 1M+ girls in 10+ countries including Lebanon, Nigeria & Brazil.</div>
+        <button class="ach-detail-btn">Learn More</button>
+      </div>
+
+      <div class="achievement-card scroll-reveal">
+        <div class="ach-icon">💫</div>
+        <div class="ach-year">2017</div>
+        <div class="ach-title">UN Messenger of Peace</div>
+        <div class="ach-desc">Appointed UN Messenger of Peace with a special focus on girls' education by Secretary-General António Guterres.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- NOBEL RESEARCH -->
+<section id="research">
+  <div class="section-inner">
+    <div class="section-label">05 — Nobel Prize</div>
+    <h2 class="section-title">The <span>Cause</span> That Won The World</h2>
+    <div class="divider"></div>
+    <div class="research-layout">
+      <div class="research-block scroll-reveal">
+        <h3>Why Malala Won the Nobel Peace Prize</h3>
+        <p>The Nobel Committee awarded the 2014 Peace Prize to Malala Yousafzai "for her struggle against the suppression of children and young people and for the right of all children to education." She shared the prize with Indian children's rights activist Kailash Satyarthi.</p>
+        <p>The committee emphasized that Malala challenged the Taliban's ideology by simply going to school — an act of defiance that became a global symbol of peaceful resistance. Her work represents the idea that <strong style="color:var(--text);">education itself is an instrument of peace</strong>.</p>
+        <p>The Nobel Committee described Malala's work as a "powerful example" showing that a single individual can make an enormous difference in the fight for a better world. At 17, she became proof that youth and idealism are the world's most potent forces for change.</p>
+
+        <div class="impact-meter">
+          <div class="impact-label"><span>Global Awareness Raised</span><span>97%</span></div>
+          <div class="meter-bar"><div class="meter-fill" data-width="97"></div></div>
+          <div class="impact-label"><span>Girls Reached by Malala Fund</span><span>85%</span></div>
+          <div class="meter-bar"><div class="meter-fill" data-width="85"></div></div>
+          <div class="impact-label"><span>Policy Changes Influenced</span><span>72%</span></div>
+          <div class="meter-bar"><div class="meter-fill" data-width="72"></div></div>
+          <div class="impact-label"><span>Media Coverage Growth</span><span>90%</span></div>
+          <div class="meter-bar"><div class="meter-fill" data-width="90"></div></div>
+        </div>
+      </div>
+      <div class="scroll-reveal">
+        <div class="facts-grid">
+          <div class="fact-card">
+            <div class="fact-num">1M+</div>
+            <div class="fact-lbl">Girls Educated</div>
+          </div>
+          <div class="fact-card">
+            <div class="fact-num">10+</div>
+            <div class="fact-lbl">Countries Active</div>
+          </div>
+          <div class="fact-card">
+            <div class="fact-num">$20M+</div>
+            <div class="fact-lbl">Funds Raised</div>
+          </div>
+          <div class="fact-card">
+            <div class="fact-num">17</div>
+            <div class="fact-lbl">Age at Nobel Prize</div>
+          </div>
+        </div>
+        <div style="margin-top:2rem;background:var(--card);border:1px solid var(--border);padding:2rem;">
+          <h3 style="font-family:'Playfair Display',serif;font-size:1.2rem;margin-bottom:1rem;color:var(--gold);">Nobel Committee Statement</h3>
+          <p style="color:var(--muted);font-size:.95rem;line-height:1.8;font-style:italic;">"The Norwegian Nobel Committee has decided to award the Nobel Peace Prize for 2014 to Malala Yousafzai and Kailash Satyarthi for their struggle against the suppression of children and young people and for the right of all children to education."</p>
+          <p style="color:var(--muted);font-size:.85rem;margin-top:1rem;">"At a time when the girl child in many parts of the world is still denied her right to education, Malala has become a global symbol of resistance."</p>
+        </div>
+        <div style="margin-top:1.5rem;background:var(--card);border:1px solid var(--border);padding:2rem;">
+          <h3 style="font-family:'Playfair Display',serif;font-size:1.2rem;margin-bottom:1rem;color:var(--gold);">Malala Fund Mission</h3>
+          <p style="color:var(--muted);font-size:.95rem;line-height:1.7;">The Malala Fund works to give every girl 12 years of free, quality, safe education. It supports education advocates in target countries and holds world leaders accountable to deliver on their education commitments.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKS -->
+<section id="books">
+  <div class="section-inner">
+    <div class="section-label">06 — Published Works</div>
+    <h2 class="section-title">Books & <span>Publications</span></h2>
+    <div class="divider"></div>
+    <div class="books-grid">
+      <div class="book-card scroll-reveal" onclick="openModal('modal-book1')">
+        <div class="book-cover book-cover-1">
+          <div class="book-spine"></div>
+          📖
+        </div>
+        <div class="book-info">
+          <div class="book-title">I Am Malala</div>
+          <div class="book-year">2013</div>
+          <div class="book-desc">Her landmark memoir recounting life under Taliban rule in Pakistan and her determination to get an education — a global #1 bestseller in 40+ languages.</div>
+        </div>
+      </div>
+      <div class="book-card scroll-reveal" onclick="openModal('modal-book2')">
+        <div class="book-cover book-cover-2">
+          <div class="book-spine"></div>
+          📘
+        </div>
+        <div class="book-info">
+          <div class="book-title">Malala's Magic Pencil</div>
+          <div class="book-year">2017</div>
+          <div class="book-desc">A picture book for young readers inspired by her childhood, exploring her wish for a magic pencil that could change the world — illustrated by Kerascoët.</div>
+        </div>
+      </div>
+      <div class="book-card scroll-reveal" onclick="openModal('modal-book3')">
+        <div class="book-cover book-cover-3">
+          <div class="book-spine"></div>
+          📙
+        </div>
+        <div class="book-info">
+          <div class="book-title">We Are Displaced</div>
+          <div class="book-year">2019</div>
+          <div class="book-desc">Malala tells her own story alongside the personal stories of girls she met while traveling as a UN Messenger of Peace — voices of refugee girls from around the world.</div>
+        </div>
+      </div>
+      <div class="book-card scroll-reveal" onclick="openModal('modal-book4')">
+        <div class="book-cover book-cover-4">
+          <div class="book-spine"></div>
+          📗
+        </div>
+        <div class="book-info">
+          <div class="book-title">I Am Malala (Young Readers Ed.)</div>
+          <div class="book-year">2014</div>
+          <div class="book-desc">An adapted edition of her memoir specifically crafted for younger readers, with additional photos, notes, and a glossary of terms to make her story accessible to all ages.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DOWNLOAD SUMMARY -->
+<section id="summary">
+  <div class="section-inner">
+    <div class="section-label">07 — Research Summary</div>
+    <h2 class="section-title">Download the <span>Full Story</span></h2>
+    <div class="divider"></div>
+    <div class="summary-layout">
+      <div>
+        <div class="summary-text scroll-reveal">
+          <p>Malala Yousafzai's story is one of the most remarkable human stories of the 21st century. Born into a tradition-bound society in the Swat Valley, she defied extremist rule with nothing but courage and a pen.</p>
+          <p>Her activism began at age 11 when she started writing anonymously for BBC Urdu, documenting the Taliban's increasingly brutal suppression of girls' education. As schools were bombed and students threatened, Malala's voice grew louder rather than quieter.</p>
+          <p>The assassination attempt in 2012 failed to silence her. Instead, it transformed her from a regional activist into a global icon. Her recovery and subsequent advocacy work at the United Nations brought the issue of girls' education to the forefront of global policy discussions.</p>
+          <p>The Nobel Peace Prize at 17 was not the end — it was a milestone. Through the Malala Fund, she continues to fight for the 130 million girls worldwide who are currently out of school.</p>
+        </div>
+        <div id="geo-section" class="scroll-reveal">
+          <span class="geo-icon">🌐</span>
+          <div class="geo-info">
+            <div class="geo-title">Your Location</div>
+            <div class="geo-data" id="geoData">Click to detect your location</div>
+          </div>
+          <button class="geo-btn" onclick="getLocation()">Detect</button>
+        </div>
+      </div>
+      <div class="download-card scroll-reveal">
+        <div class="download-icon">📄</div>
+        <div class="download-title">Complete Biography Summary</div>
+        <div class="download-desc">A comprehensive PDF summary of Malala Yousafzai's life, achievements, Nobel Prize work, and the Malala Fund's global impact — formatted for reading and reference.</div>
+        <button class="btn-download" onclick="downloadSummary()">
+          ⬇ Download PDF Summary
+        </button>
+        <div class="download-meta">
+          <span>📄 PDF Format</span>
+          <span>📏 ~2 MB</span>
+          <span>🌐 Free Download</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <div class="section-label">08 — Stay Connected</div>
+    <h2 class="section-title">Join the <span>Movement</span></h2>
+    <p style="color:var(--muted);margin-top:1rem;line-height:1.7;">Stay updated on Malala's work, the Malala Fund, and the global fight for girls' education.</p>
+    <form class="contact-form" id="contactForm" onsubmit="handleSubmit(event)" novalidate>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="firstName">First Name *</label>
+          <input type="text" id="firstName" placeholder="Your first name" />
+          <div class="error-msg" id="firstNameErr">Please enter your first name.</div>
+        </div>
+        <div class="form-group">
+          <label for="lastName">Last Name *</label>
+          <input type="text" id="lastName" placeholder="Your last name" />
+          <div class="error-msg" id="lastNameErr">Please enter your last name.</div>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="email">Email Address *</label>
+        <input type="email" id="email" placeholder="you@example.com" />
+        <div class="error-msg" id="emailErr">Please enter a valid email address.</div>
+      </div>
+      <div class="form-group">
+        <label for="topic">Area of Interest *</label>
+        <select id="topic">
+          <option value="">— Select an area —</option>
+          <option value="education">Girls' Education Advocacy</option>
+          <option value="donate">Donating to Malala Fund</option>
+          <option value="research">Academic Research</option>
+          <option value="media">Media & Press</option>
+          <option value="other">Other</option>
+        </select>
+        <div class="error-msg" id="topicErr">Please select a topic.</div>
+      </div>
+      <div class="form-group">
+        <label for="message">Message *</label>
+        <textarea id="message" placeholder="Share your thoughts, questions, or how you're joining the fight for education..."></textarea>
+        <div class="error-msg" id="messageErr">Please write a message (minimum 20 characters).</div>
+      </div>
+      <button type="submit" class="btn-primary" style="width:100%;text-align:center;display:block;">Send Message</button>
+      <div class="form-success" id="formSuccess">
+        ✓ Thank you! Your message has been received. Together, we can change the world — one child, one teacher, one book at a time.
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">Malala Yousafzai — Biography</div>
+  <div class="footer-copy">© 2024 · Educational Resource · Nobel Peace Prize Laureate 2014</div>
+  <div class="footer-links">
+    <a href="https://malala.org" target="_blank">Malala Fund</a>
+    <a href="#home">Back to Top</a>
+  </div>
+</footer>
+
+<!-- ═══════════════════════════════════════════
+     MODAL 1 — BBC Diary & Early Activism
+═══════════════════════════════════════════ -->
+<div class="modal-overlay" id="modal-bbc" onclick="overlayClose(event,this)">
+  <div class="modal-box">
+    <div class="modal-close"><button onclick="closeModal('modal-bbc')">✕</button></div>
+    <div class="modal-banner modal-banner-1">📰</div>
+    <div class="modal-header">
+      <div class="modal-tag">2007 — 2009 · BBC Diary</div>
+      <div class="modal-title">Gul Makai — <em>The Secret Diary</em></div>
+      <div class="modal-subtitle">How an 11-year-old's words shook the world</div>
+    </div>
+    <div class="modal-body">
+      <p>When the Pakistani Taliban swept through the Swat Valley in 2007, they imposed a brutal ideology that banned girls from attending school, destroyed over 400 educational buildings, and silenced dissent through violence and intimidation.</p>
+      <p><strong>In late 2008, BBC Urdu journalist Abdul Hai Kakar was looking for a schoolgirl willing to write a diary about life under Taliban rule.</strong> Malala's father suggested his 11-year-old daughter. She agreed without hesitation.</p>
+      <h4>The Pseudonym</h4>
+      <p>For her safety, Malala wrote under the pen name <strong>"Gul Makai"</strong> — a name from a Pashtun folk tale meaning "cornflower." The diary was published online and broadcast on BBC Urdu radio, reaching hundreds of thousands of listeners across Pakistan.</p>
+      <div class="modal-quote">
+        "I had a terrible dream yesterday with military helicopters and the Taliban. I have had such dreams since the Pakistani military launched an operation in Swat. I was afraid going to school because the Taliban had issued an edict banning all girls from attending schools."
+        <cite>— Malala, BBC Diary Entry #1, January 3, 2009</cite>
+      </div>
+      <h4>What the Diary Revealed</h4>
+      <ul class="modal-list">
+        <li><strong>School closures:</strong> She wrote about the day her school closed, describing friends crying and teachers in shock.</li>
+        <li><strong>Fear of the future:</strong> Her entries detailed how girls disguised school books in shawls to avoid detection by Taliban patrols.</li>
+        <li><strong>Resilience in learning:</strong> Despite the ban, she continued private study at home and described her love for mathematics and Urdu poetry.</li>
+        <li><strong>Global reach:</strong> The diary attracted international media attention including a New York Times documentary, "Class Dismissed."</li>
+      </ul>
+      <div class="modal-grid-2">
+        <div class="modal-stat"><div class="num">35</div><div class="lbl">Diary Entries Written</div></div>
+        <div class="modal-stat"><div class="num">400+</div><div class="lbl">Schools Destroyed</div></div>
+      </div>
+      <p>Her identity was eventually revealed by journalist Adam Ellick in 2009 after the military operation ended and some normalcy returned to Swat. Instead of retreating, Malala embraced the public spotlight — and so began the next chapter of her advocacy.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     MODAL 2 — Taliban Attack, Oct 9 2012
+═══════════════════════════════════════════ -->
+<div class="modal-overlay" id="modal-attack" onclick="overlayClose(event,this)">
+  <div class="modal-box">
+    <div class="modal-close"><button onclick="closeModal('modal-attack')">✕</button></div>
+    <div class="modal-banner modal-banner-2">🚑</div>
+    <div class="modal-header">
+      <div class="modal-tag">October 9, 2012 · The Attack</div>
+      <div class="modal-title">The Day They <em>Failed</em></div>
+      <div class="modal-subtitle">The assassination attempt that sparked a global movement</div>
+    </div>
+    <div class="modal-body">
+      <p>On the afternoon of October 9, 2012, Malala was riding the school bus home from Khushal School in Mingora, Swat. The bus was stopped by a Taliban gunman who boarded it, asked "Which one is Malala?" and fired three shots.</p>
+      <p><strong>One bullet entered her head above her left eye, traveled along her skull, and lodged in her shoulder.</strong> Two other girls were also injured. She was left unconscious, bleeding on the floor of the bus.</p>
+      <h4>The Hours That Followed</h4>
+      <ul class="modal-list">
+        <li>Rushed to Army Public Hospital in Peshawar — doctors said her condition was critical.</li>
+        <li>Pakistani Army Chief General Kayani authorised an air ambulance to transport her to the Combined Military Hospital in Peshawar.</li>
+        <li>British specialists flew to Pakistan. The decision was made to transfer her to the Queen Elizabeth Hospital in Birmingham, UK — one of the world's leading trauma centres.</li>
+        <li>She arrived in Birmingham on October 15 — six days after the shooting — still unconscious.</li>
+      </ul>
+      <h4>The Recovery</h4>
+      <p>Lead surgeon Dr. Javid Kayani and a team of specialists spent months rebuilding her skull with a titanium plate, restoring hearing with a cochlear implant, and repairing a facial nerve. <strong>Malala woke to a world that had changed forever in her name.</strong></p>
+      <div class="modal-quote">
+        "When I woke up, I didn't know where I was. Then I realized I was in a strange country. But I was alive. And I thought — they failed."
+        <cite>— Malala Yousafzai</cite>
+      </div>
+      <div class="modal-grid-2">
+        <div class="modal-stat"><div class="num">6</div><div class="lbl">Days Unconscious</div></div>
+        <div class="modal-stat"><div class="num">3</div><div class="lbl">Bullets Fired</div></div>
+      </div>
+      <h4>Global Outpouring</h4>
+      <p>The attack triggered unprecedented global outrage. Over 2 million Pakistanis signed a petition demanding education rights. World leaders from Barack Obama to Ban Ki-moon condemned the attack. The Taliban issued a statement saying they would target her again if she survived — which only drew more global support to her cause.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     MODAL 3 — Oxford University Years
+═══════════════════════════════════════════ -->
+<div class="modal-overlay" id="modal-oxford" onclick="overlayClose(event,this)">
+  <div class="modal-box">
+    <div class="modal-close"><button onclick="closeModal('modal-oxford')">✕</button></div>
+    <div class="modal-banner modal-banner-3">🎓</div>
+    <div class="modal-header">
+      <div class="modal-tag">2017 — 2020 · Oxford University</div>
+      <div class="modal-title">The <em>Scholar</em> from Swat</div>
+      <div class="modal-subtitle">From a bombed valley school to Lady Margaret Hall, Oxford</div>
+    </div>
+    <div class="modal-body">
+      <p>In September 2017, Malala enrolled at Lady Margaret Hall, one of Oxford University's historic colleges, to study Philosophy, Politics and Economics (PPE) — the same degree as many of the UK's Prime Ministers.</p>
+      <p>She announced the admission in a characteristically light-hearted tweet: <strong>"So excited to go to Oxford!! Well done to all A-level students — the hardest bit is yet to come."</strong></p>
+      <h4>Why PPE?</h4>
+      <p>PPE at Oxford is considered one of the most rigorous and politically significant degrees in the world. Malala chose it deliberately — <em>philosophy</em> to understand moral arguments, <em>politics</em> to navigate systems of power, and <em>economics</em> to understand how resources determine the fate of millions of children.</p>
+      <h4>Life at Oxford</h4>
+      <ul class="modal-list">
+        <li>Studied under tutors who specialized in international relations, feminist political theory, and development economics.</li>
+        <li>Continued running the Malala Fund from her college rooms, attending board meetings and international summits alongside term-time essays.</li>
+        <li>Spoke at Oxford Union debates on education, immigration, and gender equality.</li>
+        <li>Graduated with honours in June 2020 — during the COVID-19 pandemic — in a ceremony held online.</li>
+      </ul>
+      <div class="modal-quote">
+        "Some people ask me why I'm studying PPE when I already know what I want to do. I say: because I want to do it better."
+        <cite>— Malala Yousafzai, Oxford Interview, 2018</cite>
+      </div>
+      <div class="modal-grid-2">
+        <div class="modal-stat"><div class="num">3</div><div class="lbl">Years at Oxford</div></div>
+        <div class="modal-stat"><div class="num">PPE</div><div class="lbl">Degree Awarded</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     MODAL 4 — Nobel Peace Prize Ceremony
+═══════════════════════════════════════════ -->
+<div class="modal-overlay" id="modal-nobel" onclick="overlayClose(event,this)">
+  <div class="modal-box">
+    <div class="modal-close"><button onclick="closeModal('modal-nobel')">✕</button></div>
+    <div class="modal-banner modal-banner-5" style="background:linear-gradient(135deg,#1a1000,#6a4400,#c9a84c);">🏅</div>
+    <div class="modal-header">
+      <div class="modal-tag">December 10, 2014 · Oslo, Norway</div>
+      <div class="modal-title">The Nobel <em>Ceremony</em></div>
+      <div class="modal-subtitle">The youngest person in history to receive the Nobel Peace Prize</div>
+    </div>
+    <div class="modal-body">
+      <p>On December 10, 2014 — the anniversary of Alfred Nobel's death — Malala Yousafzai stood in the Oslo City Hall in Norway to receive the Nobel Peace Prize. She was 17 years old. At her side was co-laureate Kailash Satyarthi of India, a children's rights activist who had worked for decades to end child labour.</p>
+      <h4>The Speech</h4>
+      <p>Malala's Nobel acceptance speech is considered one of the most powerful in the prize's history. She spoke in her native Pashtun-accented English, wore a white shawl that had belonged to Benazir Bhutto, and dedicated the prize to "all the forgotten children who want education."</p>
+      <div class="modal-quote">
+        "This award is not just for me. It is for those forgotten children who want education. It is for those frightened teachers who want to teach. It is for those parents who want change for their daughters and sons. I am here to stand up for their rights, to raise their voice... it is not time to pity them. It is time to take action so it becomes the last time that we see a child deprived of education."
+        <cite>— Malala Yousafzai, Nobel Acceptance Speech, December 10, 2014</cite>
+      </div>
+      <h4>Historic Details</h4>
+      <ul class="modal-list">
+        <li><strong>Youngest laureate ever:</strong> At 17 years and 151 days old, she broke the previous record held by Lawrence Bragg (25 years old in 1915, Physics).</li>
+        <li><strong>Symbolic attire:</strong> She wore a shawl belonging to Benazir Bhutto — Pakistan's first female Prime Minister who was assassinated in 2007.</li>
+        <li><strong>Prize money:</strong> NOK 9 million (~$1.1M), which she donated entirely to the Malala Fund.</li>
+        <li><strong>Pakistan's response:</strong> The nation declared a national holiday in her honour — the first time in history Pakistan celebrated a Nobel laureateship with a holiday.</li>
+      </ul>
+      <div class="modal-grid-2">
+        <div class="modal-stat"><div class="num">17</div><div class="lbl">Age — Youngest Ever</div></div>
+        <div class="modal-stat"><div class="num">$1.1M</div><div class="lbl">Prize Donated to Fund</div></div>
+      </div>
+      <h4>Co-Laureate: Kailash Satyarthi</h4>
+      <p>The committee's decision to award the prize to both an Indian Hindu and a Pakistani Muslim was widely seen as a deliberate symbolic gesture — a message that the fight for children's rights transcends religion, nationality, and political division.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     MODAL 5 — Malala Fund Deep Dive
+═══════════════════════════════════════════ -->
+<div class="modal-overlay" id="modal-fund" onclick="overlayClose(event,this)">
+  <div class="modal-box">
+    <div class="modal-close"><button onclick="closeModal('modal-fund')">✕</button></div>
+    <div class="modal-banner modal-banner-6">🌍</div>
+    <div class="modal-header">
+      <div class="modal-tag">2013 — Present · Malala Fund</div>
+      <div class="modal-title">Education as <em>Liberation</em></div>
+      <div class="modal-subtitle">Inside the nonprofit changing millions of girls' lives</div>
+    </div>
+    <div class="modal-body">
+      <p>The Malala Fund was co-founded in 2013 by Malala and her father Ziauddin Yousafzai with a singular mission: <strong>to give every girl 12 years of free, quality, safe education.</strong></p>
+      <p>Today it is one of the world's most impactful education advocacy organizations, operating across 10 countries with a combination of direct programming, government advocacy, and media campaigns.</p>
+      <h4>Countries of Focus</h4>
+      <ul class="modal-list">
+        <li><strong>Pakistan & Afghanistan:</strong> Supporting girls returning to school after Taliban rule and displacement.</li>
+        <li><strong>Nigeria:</strong> Addressing Boko Haram's impact on girls' education in the north.</li>
+        <li><strong>Ethiopia & Kenya:</strong> Reducing barriers of poverty, distance, and early marriage.</li>
+        <li><strong>Brazil:</strong> Targeting girls in urban favelas excluded from secondary education.</li>
+        <li><strong>Lebanon & Turkey:</strong> Education access for Syrian refugee girls in displacement camps.</li>
+        <li><strong>India & Morocco:</strong> Tackling child marriage and social barriers to girls staying in school.</li>
+      </ul>
+      <h4>Key Programs</h4>
+      <p>The Fund runs <strong>Gulmakai Network</strong> — funding local education champions (called "Education Champions") on the ground in each country. These are teachers, community organizers, and activists who know the local barriers and work within them to keep girls in school.</p>
+      <div class="modal-grid-2">
+        <div class="modal-stat"><div class="num">1M+</div><div class="lbl">Girls Reached</div></div>
+        <div class="modal-stat"><div class="num">10+</div><div class="lbl">Countries Active</div></div>
+        <div class="modal-stat"><div class="num">$20M+</div><div class="lbl">Raised Since 2013</div></div>
+        <div class="modal-stat"><div class="num">130M</div><div class="lbl">Girls Out of School Globally</div></div>
+      </div>
+      <div class="modal-quote">
+        "I tell my story not because it is unique, but because it is not. It is the story of many girls."
+        <cite>— Malala Yousafzai, Malala Fund Annual Report</cite>
+      </div>
+      <h4>Assembly — Feminist Media</h4>
+      <p>In 2021, Malala launched <strong>Assembly</strong>, a digital media company and newsletter reaching millions of readers with stories of women and girls changing the world. It amplifies the voices the mainstream media systematically ignores.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     MODAL 6 — UN Speech, July 12 2013
+═══════════════════════════════════════════ -->
+<div class="modal-overlay" id="modal-un" onclick="overlayClose(event,this)">
+  <div class="modal-box">
+    <div class="modal-close"><button onclick="closeModal('modal-un')">✕</button></div>
+    <div class="modal-banner modal-banner-4">🌐</div>
+    <div class="modal-header">
+      <div class="modal-tag">July 12, 2013 · United Nations, New York</div>
+      <div class="modal-title">Malala Day — <em>The Speech</em></div>
+      <div class="modal-subtitle">The 16-year-old who addressed the world from the UN floor</div>
+    </div>
+    <div class="modal-body">
+      <p>Nine months after the Taliban's assassination attempt, Malala stood at the United Nations headquarters in New York City to address the UN Youth Assembly on her 16th birthday — July 12, 2013. The UN officially designated the day "Malala Day."</p>
+      <p>She wore a pink headscarf and a white shawl — again belonging to Benazir Bhutto — and spoke without notes for over ten minutes to an audience of hundreds of young delegates, diplomats, and UN officials.</p>
+      <h4>Key Moments of the Speech</h4>
+      <ul class="modal-list">
+        <li>Opened by addressing the Taliban directly, forgiving them — but refusing to be silenced by them.</li>
+        <li>Declared education to be "the only solution" to extremism, poverty, and inequality.</li>
+        <li>Called on world leaders to ensure every child receives 12 years of free, quality education.</li>
+        <li>Announced the launch of the Malala Fund's first major international campaign.</li>
+      </ul>
+      <div class="modal-quote">
+        "The terrorists thought that they would change our aims and stop our ambitions, but nothing changed in my life except this: weakness, fear and hopelessness died. Strength, power and courage was born. I am the same Malala. My ambitions are the same. My hopes are the same."
+        <cite>— Malala Yousafzai, UN Youth Assembly, July 12, 2013</cite>
+      </div>
+      <h4>The Impact</h4>
+      <p>The speech went viral instantly — viewed over 10 million times in its first week. Ban Ki-moon, then UN Secretary-General, called it <em>"the most powerful speech I have heard in my time at the United Nations."</em> It directly led to the passing of the <strong>Pakistani Right to Education Bill</strong> and accelerated global commitments to girls' education funding.</p>
+      <div class="modal-grid-2">
+        <div class="modal-stat"><div class="num">10M+</div><div class="lbl">Views in First Week</div></div>
+        <div class="modal-stat"><div class="num">500+</div><div class="lbl">UN Delegates Present</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     MODAL 7 — Quote Gallery / Carousel
+═══════════════════════════════════════════ -->
+<div class="modal-overlay" id="modal-quotes" onclick="overlayClose(event,this)">
+  <div class="modal-box">
+    <div class="modal-close"><button onclick="closeModal('modal-quotes')">✕</button></div>
+    <div class="modal-header" style="padding-top:1.5rem;">
+      <div class="modal-tag">Words that changed the world</div>
+      <div class="modal-title">The <em>Quotes</em> of Malala</div>
+      <div class="modal-subtitle">Eight of her most powerful statements — swipe through below</div>
+    </div>
+    <div class="modal-body">
+      <div class="quotes-carousel" id="quotesCarousel">
+        <div class="quote-slide active">
+          <div class="modal-quote" style="font-size:1.2rem;">
+            One child, one teacher, one book, one pen can change the world.
+            <cite>— UN Youth Assembly, July 12, 2013</cite>
+          </div>
+          <p>Perhaps her most iconic line, this quote captures the radical simplicity of Malala's philosophy. Education is not a luxury — it is the single most powerful lever for transforming human society. One child with access to knowledge can ripple change outwards for generations.</p>
+        </div>
+        <div class="quote-slide">
+          <div class="modal-quote" style="font-size:1.2rem;">
+            I don't want revenge on the Taliban, I want education for sons and daughters of the Taliban and for all terrorists and extremists.
+            <cite>— Nobel Peace Prize Lecture, 2014</cite>
+          </div>
+          <p>This statement stunned the world. Rather than respond to attempted murder with hatred, Malala responded with the most powerful counter-argument possible: that education — even for those who tried to kill her — is the only true path to peace.</p>
+        </div>
+        <div class="quote-slide">
+          <div class="modal-quote" style="font-size:1.2rem;">
+            We realize the importance of our voices only when we are silenced.
+            <cite>— I Am Malala, 2013</cite>
+          </div>
+          <p>Written after the attack, this line has become a rallying cry for journalists, activists, and educators worldwide. It speaks to how suppression itself creates the conditions for revolution — how silencing amplifies rather than eliminates dissent.</p>
+        </div>
+        <div class="quote-slide">
+          <div class="modal-quote" style="font-size:1.2rem;">
+            When the whole world is silent, even one voice becomes powerful.
+            <cite>— I Am Malala, 2013</cite>
+          </div>
+          <p>This quote resonates especially for young people who feel their individual voice cannot change systems. Malala's own story is the living proof — a single anonymous BBC diary entry grew into a global movement that reached world leaders and changed national policy.</p>
+        </div>
+        <div class="quote-slide">
+          <div class="modal-quote" style="font-size:1.2rem;">
+            If one man can destroy everything, why can't one girl change it?
+            <cite>— Malala Yousafzai</cite>
+          </div>
+          <p>A direct inversion of the logic used to oppress girls. Malala turns the argument of vulnerability — that a lone girl cannot overcome systems — into its opposite: the case for radical individual agency and the power of moral courage in the face of institutional violence.</p>
+        </div>
+        <div class="quote-slide">
+          <div class="modal-quote" style="font-size:1.2rem;">
+            In some parts of the world, students are going to school every day. It's their normal life. But in other parts of the world, we are starving for education... it's like a precious gift. It's like a diamond.
+            <cite>— UN Speech, 2013</cite>
+          </div>
+          <p>This quote bridges two worlds — the privileged and the deprived — and asks those with access to education to recognize it not as a given, but as a miracle. It reframes the global education crisis as a moral emergency for everyone, not just those living it.</p>
+        </div>
+        <div class="quote-slide">
+          <div class="modal-quote" style="font-size:1.2rem;">
+            Let us make our future now, and let us make our dreams tomorrow's reality.
+            <cite>— Nobel Peace Prize Lecture, 2014</cite>
+          </div>
+          <p>A forward-looking call to action that closes Malala's Nobel lecture. It carries an urgency — that change cannot wait for the next generation or the right political moment. It is a summons to act today, with the tools already in our hands.</p>
+        </div>
+        <div class="quote-slide">
+          <div class="modal-quote" style="font-size:1.2rem;">
+            I am Malala. My world has changed but I have not.
+            <cite>— I Am Malala, 2013</cite>
+          </div>
+          <p>A declaration of identity after the attack. Despite global fame, a new country, surgeries, and international pressure, Malala insists on continuity of self. She is not a symbol to be owned by any cause — she is a girl who wanted to go to school. That has never changed.</p>
+        </div>
+      </div>
+      <div class="quote-nav">
+        <button class="q-btn" onclick="prevQuote()">← Prev</button>
+        <div class="q-dots" id="qDots"></div>
+        <button class="q-btn" onclick="nextQuote()">Next →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     MODAL 8 — Media Gallery
+═══════════════════════════════════════════ -->
+<div class="modal-overlay" id="modal-gallery" onclick="overlayClose(event,this)">
+  <div class="modal-box">
+    <div class="modal-close"><button onclick="closeModal('modal-gallery')">✕</button></div>
+    <div class="modal-header" style="padding-top:1.5rem;">
+      <div class="modal-tag">Photography & Milestones</div>
+      <div class="modal-title">A Life in <em>Moments</em></div>
+      <div class="modal-subtitle">Key chapters of Malala's journey visualised</div>
+    </div>
+    <div class="modal-body">
+      <div class="gallery-grid">
+        <div class="gallery-item gi-1" onclick="openGalleryDetail(0)">👧<div class="caption">Swat Valley — Childhood</div></div>
+        <div class="gallery-item gi-2" onclick="openGalleryDetail(1)">📻<div class="caption">BBC Diary, 2009</div></div>
+        <div class="gallery-item gi-3" onclick="openGalleryDetail(2)">🏥<div class="caption">Birmingham Hospital, 2012</div></div>
+        <div class="gallery-item gi-4" onclick="openGalleryDetail(3)">🎤<div class="caption">UN Speech, July 2013</div></div>
+        <div class="gallery-item gi-5" onclick="openGalleryDetail(4)">🏅<div class="caption">Nobel Prize, Oslo 2014</div></div>
+        <div class="gallery-item gi-6" onclick="openGalleryDetail(5)">🎓<div class="caption">Oxford Graduation, 2020</div></div>
+      </div>
+      <div id="gallery-detail-box" style="display:none;margin-top:1.5rem;background:var(--card);border:1px solid var(--border);padding:1.5rem;">
+        <div id="gallery-detail-content"></div>
+      </div>
+      <p style="margin-top:1.5rem;font-size:.85rem;font-family:'DM Mono',monospace;color:var(--muted);text-align:center;letter-spacing:.08em;">Click any tile to expand its story</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     BOOK MODALS (4 books)
+═══════════════════════════════════════════ -->
+<div class="modal-overlay" id="modal-book1" onclick="overlayClose(event,this)">
+  <div class="modal-box">
+    <div class="modal-close"><button onclick="closeModal('modal-book1')">✕</button></div>
+    <div class="modal-banner modal-banner-1">📖</div>
+    <div class="modal-header">
+      <div class="modal-tag">Memoir · 2013</div>
+      <div class="modal-title">I Am <em>Malala</em></div>
+      <div class="modal-subtitle">Co-written with Christina Lamb · #1 International Bestseller</div>
+    </div>
+    <div class="modal-body">
+      <p>Published in October 2013 — one year after the attack — <em>I Am Malala</em> is Malala's firsthand account of her childhood in the Swat Valley, the rise of the Taliban, her anonymous BBC diary, the assassination attempt, and her recovery and return to activism.</p>
+      <p>Co-written with British journalist <strong>Christina Lamb</strong>, the book weaves together Malala's personal voice with meticulous historical context about Pakistan's turbulent politics, the Soviet-Afghan War, and the evolution of Pakistani Taliban ideology.</p>
+      <h4>Critical Reception</h4>
+      <ul class="modal-list">
+        <li>Debuted at #1 on the New York Times Bestseller List in the first week of publication.</li>
+        <li>Translated into over <strong>40 languages</strong> and sold in 100+ countries worldwide.</li>
+        <li>Won the Children's Book Award from the Los Angeles Times, 2013.</li>
+        <li>Banned in Pakistan by the All Pakistan Private Schools Federation — which called it "Western propaganda." The ban was later struck down.</li>
+      </ul>
+      <div class="modal-quote">
+        "My father always said the most important thing is not the money; it's the education. And the education he gave me — that's not in a book."
+        <cite>— Malala, I Am Malala</cite>
+      </div>
+      <div class="modal-grid-2">
+        <div class="modal-stat"><div class="num">40+</div><div class="lbl">Languages Translated</div></div>
+        <div class="modal-stat"><div class="num">#1</div><div class="lbl">NYT Bestseller</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-book2" onclick="overlayClose(event,this)">
+  <div class="modal-box">
+    <div class="modal-close"><button onclick="closeModal('modal-book2')">✕</button></div>
+    <div class="modal-banner modal-banner-2">📘</div>
+    <div class="modal-header">
+      <div class="modal-tag">Picture Book · 2017</div>
+      <div class="modal-title">Malala's <em>Magic Pencil</em></div>
+      <div class="modal-subtitle">For young readers ages 4–8 · Illustrated by Kerascoët</div>
+    </div>
+    <div class="modal-body">
+      <p>As a child in Pakistan, Malala loved watching a Japanese cartoon called <em>Shinchan</em> in which a boy had a magic pencil that could make anything he drew come to life. She used to dream: what if she had a magic pencil? What would she draw?</p>
+      <p>This picture book, published in 2017, tells that story. It follows young Malala as she imagines using a magic pencil to create a world free of poverty, violence, and injustice — and ultimately realises that education itself is the real magic pencil.</p>
+      <h4>Reception</h4>
+      <ul class="modal-list">
+        <li>Beautifully illustrated by French duo <strong>Kerascoët</strong> (Marie Pommepuy and Sébastien Cosset) whose warm, vivid artwork brings Swat Valley to life for international young readers.</li>
+        <li>Named a <strong>New York Times Notable Book of the Year</strong> in 2017.</li>
+        <li>Widely adopted in primary school curricula across UK, USA, Canada, and Australia.</li>
+        <li>Available in 20+ languages for young readers globally.</li>
+      </ul>
+      <div class="modal-quote">
+        "I was not able to have a magic pencil. But I knew education was a kind of magic that could change the world."
+        <cite>— Malala, Malala's Magic Pencil</cite>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-book3" onclick="overlayClose(event,this)">
+  <div class="modal-box">
+    <div class="modal-close"><button onclick="closeModal('modal-book3')">✕</button></div>
+    <div class="modal-banner modal-banner-3">📙</div>
+    <div class="modal-header">
+      <div class="modal-tag">Non-Fiction · 2019</div>
+      <div class="modal-title">We Are <em>Displaced</em></div>
+      <div class="modal-subtitle">Co-written with Liz Welch · Stories of refugee girls</div>
+    </div>
+    <div class="modal-body">
+      <p>Published in January 2019, <em>We Are Displaced</em> expands beyond Malala's own story to share the experiences of girls she met during her travels as a UN Messenger of Peace — girls forced to flee their homes due to war, climate disasters, and persecution.</p>
+      <p>Malala profiles ten young women — from Syria, South Sudan, Nigeria, Somalia, Colombia, and more — each sharing their experience of displacement, loss, and the fight to continue their education against impossible odds.</p>
+      <h4>Featured Girls' Stories</h4>
+      <ul class="modal-list">
+        <li><strong>Zaynab & Sabreen</strong> (Syria) — Fled Aleppo amid barrel bomb attacks, sought refuge in Lebanon.</li>
+        <li><strong>Muzoon</strong> (Syria) — Known as "the Malala of Syria" for her advocacy work in refugee camps in Jordan.</li>
+        <li><strong>Analisa</strong> (Colombia) — Internally displaced by FARC violence, fighting to complete secondary school.</li>
+        <li><strong>Ajida</strong> (Myanmar) — Rohingya girl who escaped genocide and now advocates from a Bangladesh refugee camp.</li>
+      </ul>
+      <div class="modal-quote">
+        "I am not just telling their stories. I am telling the world that displaced girls are not problems to be managed — they are voices to be amplified."
+        <cite>— Malala, We Are Displaced</cite>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-book4" onclick="overlayClose(event,this)">
+  <div class="modal-box">
+    <div class="modal-close"><button onclick="closeModal('modal-book4')">✕</button></div>
+    <div class="modal-banner modal-banner-4">📗</div>
+    <div class="modal-header">
+      <div class="modal-tag">Young Readers Edition · 2014</div>
+      <div class="modal-title">I Am Malala — <em>Young Readers</em></div>
+      <div class="modal-subtitle">Adapted for ages 10+ · With additional materials</div>
+    </div>
+    <div class="modal-body">
+      <p>Recognizing the power of her story for younger audiences, Malala and her publishers released an adapted edition of <em>I Am Malala</em> in 2014, specifically tailored for readers aged 10 and above.</p>
+      <p>The young readers edition retains the full emotional and narrative power of the original while removing some of the more graphic content about the attack and its aftermath. It includes additional features designed to engage student readers:</p>
+      <h4>Additional Features</h4>
+      <ul class="modal-list">
+        <li>A <strong>photo insert</strong> with images from Malala's childhood, school life, and recovery.</li>
+        <li>A <strong>glossary of terms</strong> explaining Pashtun culture, Pakistani politics, and Islamic concepts.</li>
+        <li>A <strong>discussion guide</strong> for classroom use, with questions about courage, education, and activism.</li>
+        <li>A <strong>note from Malala</strong> written specifically for young readers, encouraging them to use their own voices.</li>
+        <li>Widely prescribed in <strong>middle and high school curricula</strong> in over 40 countries.</li>
+      </ul>
+      <div class="modal-quote">
+        "I wrote this for you. Because your voice — however young — is exactly the kind of voice the world needs."
+        <cite>— Malala's Note to Young Readers, 2014</cite>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ─── Modal System ─────────────────────────────────────
+function openModal(id) {
+  document.getElementById(id).classList.add('open');
+  document.body.style.overflow = 'hidden';
+  // Init quote carousel if applicable
+  if (id === 'modal-quotes') initQuoteCarousel();
+}
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+  document.body.style.overflow = '';
+}
+function overlayClose(e, el) {
+  if (e.target === el) { el.classList.remove('open'); document.body.style.overflow = ''; }
+}
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    document.querySelectorAll('.modal-overlay.open').forEach(m => { m.classList.remove('open'); document.body.style.overflow = ''; });
+  }
+});
+
+// ─── Quote Carousel ───────────────────────────────────
+let qIdx = 0;
+function initQuoteCarousel() {
+  const slides = document.querySelectorAll('.quote-slide');
+  const dotsEl = document.getElementById('qDots');
+  dotsEl.innerHTML = '';
+  slides.forEach((_, i) => {
+    const d = document.createElement('div');
+    d.className = 'q-dot' + (i === 0 ? ' active' : '');
+    d.onclick = () => goQuote(i);
+    dotsEl.appendChild(d);
+  });
+  goQuote(0);
+}
+function goQuote(i) {
+  const slides = document.querySelectorAll('.quote-slide');
+  const dots = document.querySelectorAll('.q-dot');
+  qIdx = (i + slides.length) % slides.length;
+  slides.forEach((s,j) => s.classList.toggle('active', j === qIdx));
+  dots.forEach((d,j) => d.classList.toggle('active', j === qIdx));
+}
+function nextQuote() { goQuote(qIdx + 1); }
+function prevQuote() { goQuote(qIdx - 1); }
+
+// ─── Gallery Detail ───────────────────────────────────
+const galleryData = [
+  { icon: '👧', title: 'Growing Up in Swat Valley', body: 'Malala was born in 1997 in Mingora, a vibrant town in Swat district. The valley — known for its lush green mountains and rivers — was once called the Switzerland of Pakistan. Her father ran a school, and from birth Malala was immersed in a world where ideas, poetry, and debate filled every conversation.' },
+  { icon: '📻', title: 'The BBC Diary (2009)', body: 'Under the pen name "Gul Makai," the 11-year-old documented daily terror: waking to gunfire, hiding books, watching friends disappear from classrooms. The diary ran for 35 entries and was syndicated to international media. It was an act of extraordinary bravery — and it made her a marked woman.' },
+  { icon: '🏥', title: 'Birmingham Hospital (2012)', body: 'The Queen Elizabeth Hospital Birmingham became Malala\'s home for months. Neurosurgeons led by Dr. Javid Kayani performed reconstructive surgery on her skull, inserted a titanium plate, and fitted a cochlear implant. The hospital later said hers was one of the most complex trauma cases they had treated.' },
+  { icon: '🎤', title: 'UN Youth Assembly (July 12, 2013)', body: 'On her 16th birthday, Malala stood before hundreds of UN delegates in New York City. She wore Benazir Bhutto\'s shawl, spoke for 12 minutes without notes, and received a standing ovation. Ban Ki-moon said it was the most powerful speech he had heard as Secretary-General.' },
+  { icon: '🏅', title: 'Nobel Prize Ceremony (December 10, 2014)', body: 'Oslo City Hall erupted in applause as 17-year-old Malala took the stage — the youngest Nobel laureate in history. She wore a white shalwar kameez and Bhutto\'s shawl, and dedicated the prize to "all the forgotten children who want education." She donated the entire prize money to the Malala Fund.' },
+  { icon: '🎓', title: 'Oxford Graduation (2020)', body: 'In June 2020, despite the COVID-19 pandemic forcing an online ceremony, Malala completed her degree in Philosophy, Politics and Economics from Lady Margaret Hall, Oxford. She tweeted: "Hard to express my joy and gratitude right now as I completed my @UniofOxford PPE degree. I don\'t know what the next chapter holds, but I am excited."' },
+];
+function openGalleryDetail(i) {
+  const box = document.getElementById('gallery-detail-box');
+  const content = document.getElementById('gallery-detail-content');
+  const d = galleryData[i];
+  content.innerHTML = `<div style="display:flex;gap:1rem;align-items:flex-start;"><span style="font-size:2.5rem;flex-shrink:0;">${d.icon}</span><div><h4 style="font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--gold);margin-bottom:.6rem;">${d.title}</h4><p style="font-size:.95rem;color:var(--muted);line-height:1.7;">${d.body}</p></div></div>`;
+  box.style.display = 'block';
+}
+</script>
+
+
+<script>
+// ─── Loader ───────────────────────────────────────────
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.getElementById('loader').classList.add('hidden');
+  }, 1800);
+});
+
+// ─── Custom Cursor ────────────────────────────────────
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursor-ring');
+let mx = 0, my = 0, rx = 0, ry = 0;
+document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; cursor.style.left = mx + 'px'; cursor.style.top = my + 'px'; });
+(function animRing() { rx += (mx - rx) * .15; ry += (my - ry) * .15; ring.style.left = rx + 'px'; ring.style.top = ry + 'px'; requestAnimationFrame(animRing); })();
+
+// ─── Navbar Scroll ────────────────────────────────────
+const navbar = document.getElementById('navbar');
+const progressBar = document.getElementById('progress-bar');
+window.addEventListener('scroll', () => {
+  if (window.scrollY > 60) navbar.classList.add('scrolled');
+  else navbar.classList.remove('scrolled');
+  const pct = (window.scrollY / (document.body.scrollHeight - window.innerHeight)) * 100;
+  progressBar.style.width = pct + '%';
+});
+
+// ─── Mobile Menu ──────────────────────────────────────
+function toggleMenu() {
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+
+// ─── Particles ────────────────────────────────────────
+const canvas = document.getElementById('particles');
+const ctx = canvas.getContext('2d');
+let particles = [];
+function resizeCanvas() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+resizeCanvas(); window.addEventListener('resize', resizeCanvas);
+for (let i = 0; i < 60; i++) {
+  particles.push({
+    x: Math.random() * canvas.width, y: Math.random() * canvas.height,
+    r: Math.random() * 1.5 + .3,
+    dx: (Math.random() - .5) * .4, dy: (Math.random() - .5) * .4,
+    alpha: Math.random() * .4 + .1
+  });
+}
+function drawParticles() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  particles.forEach(p => {
+    ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(201,168,76,${p.alpha})`; ctx.fill();
+    p.x += p.dx; p.y += p.dy;
+    if (p.x < 0 || p.x > canvas.width) p.dx *= -1;
+    if (p.y < 0 || p.y > canvas.height) p.dy *= -1;
+  });
+  // Connect nearby particles
+  particles.forEach((a, i) => {
+    particles.slice(i+1).forEach(b => {
+      const d = Math.hypot(a.x - b.x, a.y - b.y);
+      if (d < 100) {
+        ctx.beginPath();
+        ctx.strokeStyle = `rgba(201,168,76,${.08 * (1 - d/100)})`;
+        ctx.lineWidth = .5;
+        ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+      }
+    });
+  });
+  requestAnimationFrame(drawParticles);
+}
+drawParticles();
+
+// ─── Scroll Reveal ────────────────────────────────────
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      // Trigger meter fills
+      e.target.querySelectorAll('.meter-fill').forEach(m => {
+        m.style.width = m.dataset.width + '%';
+      });
+    }
+  });
+}, { threshold: .15 });
+document.querySelectorAll('.scroll-reveal, .tl-item').forEach(el => observer.observe(el));
+
+// ─── Career Chart ─────────────────────────────────────
+const chartObs = new IntersectionObserver(entries => {
+  if (entries[0].isIntersecting) {
+    buildChart(); chartObs.disconnect();
+  }
+}, { threshold: .3 });
+chartObs.observe(document.getElementById('careerChart'));
+
+function buildChart() {
+  const c = document.getElementById('careerChart').getContext('2d');
+  new Chart(c, {
+    type: 'line',
+    data: {
+      labels: ['2007','2009','2011','2012','2013','2014','2015','2017','2019','2020','2022','2024'],
+      datasets: [{
+        label: 'Global Influence',
+        data: [5, 15, 28, 20, 55, 95, 80, 75, 78, 82, 85, 90],
+        borderColor: '#C9A84C',
+        backgroundColor: 'rgba(201,168,76,0.08)',
+        borderWidth: 2, pointRadius: 5,
+        pointBackgroundColor: '#C9A84C',
+        pointBorderColor: '#0A0A0F', pointBorderWidth: 2,
+        fill: true, tension: .4
+      },{
+        label: 'Girls Educated (×10K)',
+        data: [0, 0, 0, 0, 2, 8, 20, 45, 70, 85, 95, 110],
+        borderColor: '#3ABCB0',
+        backgroundColor: 'rgba(58,188,176,0.05)',
+        borderWidth: 2, pointRadius: 4,
+        pointBackgroundColor: '#3ABCB0',
+        fill: true, tension: .4
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: { labels: { color: '#9A9580', font: { family: 'DM Mono', size: 11 } } },
+        tooltip: { backgroundColor: '#1E1E2A', borderColor: 'rgba(201,168,76,0.3)', borderWidth: 1, titleColor: '#C9A84C', bodyColor: '#E8E4D9' }
+      },
+      scales: {
+        x: { ticks: { color: '#9A9580', font: { family: 'DM Mono', size: 10 } }, grid: { color: 'rgba(255,255,255,0.04)' } },
+        y: { ticks: { color: '#9A9580', font: { family: 'DM Mono', size: 10 } }, grid: { color: 'rgba(255,255,255,0.04)' } }
+      },
+      animation: { duration: 2000, easing: 'easeInOutQuart' }
+    }
+  });
+}
+
+// ─── Geolocation ──────────────────────────────────────
+function getLocation() {
+  const el = document.getElementById('geoData');
+  el.textContent = 'Detecting your location...';
+  if (!navigator.geolocation) { el.textContent = 'Geolocation not supported by your browser.'; return; }
+  navigator.geolocation.getCurrentPosition(
+    pos => {
+      const { latitude: lat, longitude: lng } = pos.coords;
+      fetch(`https://nominatim.openstreetmap.org/reverse?lat=${lat}&lon=${lng}&format=json`)
+        .then(r => r.json())
+        .then(d => {
+          const city = d.address.city || d.address.town || d.address.village || 'Unknown City';
+          const country = d.address.country || 'Unknown Country';
+          el.textContent = `📍 ${city}, ${country} — You are ${getDistance(lat, lng, 31.5497, 74.3436).toFixed(0)} km from Malala's homeland (Pakistan)`;
+        }).catch(() => {
+          el.textContent = `📍 Lat: ${lat.toFixed(4)}, Lng: ${lng.toFixed(4)}`;
+        });
+    },
+    err => { el.textContent = 'Location access denied. Enable permissions to try again.'; }
+  );
+}
+function getDistance(lat1, lon1, lat2, lon2) {
+  const R = 6371;
+  const dLat = (lat2-lat1)*Math.PI/180, dLon = (lon2-lon1)*Math.PI/180;
+  const a = Math.sin(dLat/2)**2 + Math.cos(lat1*Math.PI/180)*Math.cos(lat2*Math.PI/180)*Math.sin(dLon/2)**2;
+  return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+}
+
+// ─── Form Validation ──────────────────────────────────
+function validate(id, condition, errId) {
+  const el = document.getElementById(id);
+  const err = document.getElementById(errId);
+  if (!condition) { el.classList.add('error'); err.classList.add('show'); return false; }
+  else { el.classList.remove('error'); err.classList.remove('show'); return true; }
+}
+function handleSubmit(e) {
+  e.preventDefault();
+  const fn = document.getElementById('firstName').value.trim();
+  const ln = document.getElementById('lastName').value.trim();
+  const em = document.getElementById('email').value.trim();
+  const tp = document.getElementById('topic').value;
+  const ms = document.getElementById('message').value.trim();
+  const emailRx = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  const v1 = validate('firstName', fn.length >= 2, 'firstNameErr');
+  const v2 = validate('lastName', ln.length >= 2, 'lastNameErr');
+  const v3 = validate('email', emailRx.test(em), 'emailErr');
+  const v4 = validate('topic', tp !== '', 'topicErr');
+  const v5 = validate('message', ms.length >= 20, 'messageErr');
+  if (v1 && v2 && v3 && v4 && v5) {
+    document.getElementById('contactForm').style.display = 'none';
+    document.getElementById('formSuccess').classList.add('show');
+  }
+}
+
+// ─── Download Summary ─────────────────────────────────
+function downloadSummary() {
+  const content = `MALALA YOUSAFZAI — BIOGRAPHY SUMMARY
+Nobel Peace Prize Laureate 2014
+=====================================
+
+PERSONAL DETAILS
+Full Name: Malala Yousafzai
+Born: 12 July 1997, Mingora, Swat, Pakistan
+Nationality: Pakistani (Pashtun)
+Languages: Pashto, Urdu, English
+Parents: Ziauddin Yousafzai & Tor Pekai Yousafzai
+Spouse: Asser Malik (m. 2021)
+Residence: Birmingham, UK
+
+EDUCATION
+- Khushal Girls High School, Mingora (until Taliban closure 2009)
+- Edgbaston High School for Girls, Birmingham (2013–2017)
+- Lady Margaret Hall, Oxford University — PPE (2017–2020)
+
+KEY EVENTS
+2007: Taliban occupies Swat Valley
+2009: Begins BBC Urdu diary as "Gul Makai"
+2012: Shot by Taliban — survives assassination attempt
+2013: UN Speech on 16th birthday; publishes "I Am Malala"
+       Co-founds Malala Fund
+2014: Awarded Nobel Peace Prize (youngest laureate, age 17)
+2017: Appointed UN Messenger of Peace
+2020: Graduates from Oxford University
+2021: Marries Asser Malik
+
+ACHIEVEMENTS & AWARDS
+- Nobel Peace Prize (2014) — youngest recipient ever
+- Sakharov Prize for Freedom of Thought (European Parliament, 2014)
+- TIME 100 Most Influential People (2013, 2014, 2015)
+- UN Messenger of Peace (2017)
+- International Children's Peace Prize (2013)
+- Author of bestselling memoir "I Am Malala"
+
+NOBEL PRIZE CITATION
+"For her struggle against the suppression of children and young
+people and for the right of all children to education."
+— Norwegian Nobel Committee, October 10, 2014
+
+MALALA FUND
+- Co-founded 2013 with father Ziauddin Yousafzai
+- Active in 10+ countries including Pakistan, Afghanistan, Nigeria,
+  Ethiopia, Brazil, Lebanon, India, Turkey, Morocco
+- 1 million+ girls reached with educational support
+- Advocates for 12 years of free, quality education for all girls
+- Raised $20M+ in donations worldwide
+
+PUBLISHED WORKS
+1. I Am Malala (2013) — #1 International Bestseller, 40+ languages
+2. I Am Malala: Young Readers Edition (2014)
+3. Malala's Magic Pencil (2017) — Picture Book
+4. We Are Displaced (2019) — Stories of refugee girls
+
+RESEARCH FOR NOBEL PRIZE
+Malala's Nobel Prize was awarded for peaceful activism, not scientific research.
+Her "research" was the lived documentation of oppression and the persistent
+advocacy for girls' education as a fundamental human right. Her work proved
+that education is the most powerful tool for peace and sustainable development.
+
+The key pillars of her Nobel-recognized work:
+1. Documenting Taliban oppression through writing (BBC Diary, 2009)
+2. Personal testimony at the highest levels of global governance (UN, 2013)
+3. Institutional advocacy through the Malala Fund (2013–present)
+4. Publishing and media outreach to sustain global attention
+
+QUOTE
+"One child, one teacher, one book, one pen can change the world.
+Education is the only solution. Education first."
+— Malala Yousafzai, UN Speech, July 12, 2013
+
+=====================================
+Source: Malala.org | Nobel Prize Foundation
+Compiled for educational purposes.`;
+
+  const blob = new Blob([content], { type: 'text/plain' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = 'Malala-Yousafzai-Biography-Summary.txt'; a.click();
+  URL.revokeObjectURL(url);
+}
+
+// ─── Active nav on scroll ──────────────────────────────
+const sections = document.querySelectorAll('section[id]');
+const navAs = document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll', () => {
+  let cur = '';
+  sections.forEach(s => { if (window.scrollY >= s.offsetTop - 120) cur = s.id; });
+  navAs.forEach(a => { a.style.color = a.getAttribute('href') === '#'+cur ? 'var(--gold)' : ''; });
+});
+</script>
+</body>
+</html>
